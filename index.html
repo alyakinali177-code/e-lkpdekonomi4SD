@@ -1,0 +1,3143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPAS Kelas IV - Kegiatan Ekonomi (Produksi, Distribusi, Konsumsi)</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome CDN v6.4.0 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Fredoka & Nunito (Sesuai Jenjang SD) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Canvas Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Fredoka', 'cursive', 'sans-serif'],
+                        'body': ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        'pop-yellow': '#FFD166',
+                        'pop-orange': '#F78C6B',
+                        'pop-pink': '#EF476F',
+                        'pop-green': '#06D6A0',
+                        'pop-blue': '#118AB2',
+                        'pop-dark': '#073B4C',
+                        'bg-cream': '#FFFDF7'
+                    },
+                    boxShadow: {
+                        'bouncy': '0 6px 0 0 rgba(7, 59, 76, 0.2)',
+                        'bouncy-lg': '0 10px 0 0 rgba(7, 59, 76, 0.2)',
+                        'bouncy-primary': '0 6px 0 0 #0B617D',
+                        'bouncy-success': '0 6px 0 0 #049E76',
+                        'bouncy-warning': '0 6px 0 0 #D9A528',
+                        'bouncy-danger': '0 6px 0 0 #C43154',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #FFFDF7;
+            background-image: radial-gradient(#FFD166 1.5px, transparent 1.5px), radial-gradient(#06D6A0 1.5px, #FFFDF7 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            color: #073B4C;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Bouncy Button Effect */
+        .btn-bouncy {
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-bouncy:hover {
+            transform: translateY(-3px);
+        }
+        .btn-bouncy:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 0 rgba(7, 59, 76, 0.2) !important;
+        }
+
+        /* Section Transitions */
+        .page-section {
+            display: none;
+            animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.95) translateY(15px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Flip Card CSS */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 3.5s ease-in-out infinite;
+        }
+
+        /* Animasi Khusus Simulasi Pabrik Jeruk */
+        @keyframes spinGear {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .sim-gear-spin {
+            transform-origin: center;
+            animation: spinGear 1.2s linear infinite;
+        }
+
+        @keyframes driveTruck {
+            0% { transform: translateX(-25px); }
+            50% { transform: translateX(25px); }
+            100% { transform: translateX(-25px); }
+        }
+        .sim-truck-drive {
+            animation: driveTruck 1.4s ease-in-out infinite;
+        }
+
+        @keyframes drinkBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-8px) scale(1.08); }
+        }
+        .sim-drink-happy {
+            transform-origin: center;
+            animation: drinkBounce 0.7s ease-in-out infinite;
+        }
+
+        @keyframes juiceFill {
+            0% { height: 6px; y: 66px; }
+            100% { height: 28px; y: 44px; }
+        }
+        .sim-juice-filling {
+            animation: juiceFill 1s ease-out forwards;
+        }
+
+        @keyframes ovenGlow {
+            0%, 100% { fill: #F97316; transform: scale(1); }
+            50% { fill: #EF4444; transform: scale(1.06); }
+        }
+        .sim-oven-baking {
+            transform-origin: center;
+            animation: ovenGlow 0.6s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFDF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #118AB2;
+            border-radius: 9999px;
+            border: 2px solid #FFFDF7;
+        }
+
+        /* Print Certificate Styles */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate-container, #certificate-container * {
+                visibility: visible;
+            }
+            #certificate-container {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 20px;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-pop-yellow selection:text-pop-dark">
+
+    <!-- ========================================== -->
+    <!-- 1. HEADER & NAVIGASI                       -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b-4 border-pop-blue shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand / Judul & Identitas Kelas -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+                <div class="w-12 h-12 rounded-2xl bg-pop-yellow border-3 border-pop-dark flex items-center justify-center text-pop-dark text-2xl shadow-bouncy">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider bg-pop-pink text-white rounded-full">SD Kelas IV</span>
+                        <span class="px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider bg-pop-green text-pop-dark rounded-full">IPAS</span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl font-bold text-pop-dark leading-tight mt-0.5">
+                        Produksi, Distribusi, dan Konsumsi
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Tombol Navigasi Cepat & Kontrol Audio -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="btn-home-nav" onclick="navigateTo('home')" class="hidden btn-bouncy px-4 py-2.5 rounded-2xl bg-pop-blue text-white font-display font-semibold text-sm sm:text-base shadow-bouncy-primary flex items-center gap-2">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Menu Utama</span>
+                </button>
+
+                <!-- Tombol Audio Synthesizer SFX -->
+                <button id="btn-audio-toggle" onclick="toggleAudio()" class="btn-bouncy px-4 py-2.5 rounded-2xl bg-pop-yellow text-pop-dark border-2 border-pop-dark font-display font-semibold text-sm sm:text-base shadow-bouncy-warning flex items-center gap-2" title="Nyalakan/Matikan Efek Suara">
+                    <i id="audio-icon" class="fa-solid fa-volume-high"></i>
+                    <span id="audio-text" class="hidden sm:inline">Audio ON</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- KONTEN UTAMA (SINGLE PAGE APPLICATION)     -->
+    <!-- ========================================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ========================================== -->
+        <!-- 2. MENU UTAMA (HOME)                       -->
+        <!-- ========================================== -->
+        <section id="section-home" class="page-section active">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-br from-pop-blue via-[#199EC7] to-pop-green rounded-3xl p-6 sm:p-10 text-white shadow-bouncy-lg border-4 border-pop-dark relative overflow-hidden mb-8">
+                <!-- Dekorasi Lingkaran -->
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full"></div>
+                <div class="absolute -bottom-12 -left-12 w-48 h-48 bg-pop-yellow/20 rounded-full"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 bg-pop-yellow text-pop-dark px-4 py-1.5 rounded-full font-extrabold text-sm shadow-sm">
+                            <i class="fa-solid fa-sparkles"></i>
+                            <span>Media Pembelajaran Interaktif IPAS</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-5xl font-bold leading-tight drop-shadow-sm">
+                            Petualangan Seru Mengenal Kegiatan Ekonomi!
+                        </h2>
+                        <p class="text-base sm:text-lg text-white/95 font-semibold leading-relaxed">
+                            Pernahkah kamu bertanya-tanya, bagaimana baju yang kamu pakai atau roti yang kamu makan dapat sampai ke rumahmu? Ayo, kita jelajahi perjalanan barang dari pembuat hingga ke tangan kita!
+                        </p>
+                        <div class="pt-3 flex flex-wrap justify-center lg:justify-start gap-4">
+                            <button onclick="navigateTo('tujuan')" class="btn-bouncy px-8 py-4 rounded-2xl bg-pop-yellow text-pop-dark border-3 border-pop-dark font-display font-bold text-xl shadow-bouncy-warning flex items-center gap-3">
+                                <span>Mulai Belajar</span>
+                                <i class="fa-solid fa-rocket animate-bounce"></i>
+                            </button>
+                            <button onclick="toggleGuideModal()" class="btn-bouncy px-6 py-4 rounded-2xl bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white border-2 border-white font-display font-bold text-lg flex items-center gap-2">
+                                <i class="fa-solid fa-circle-question"></i>
+                                <span>Petunjuk Penggunaan</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Gambar Ilustrasi Hero -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="bg-white p-3 rounded-3xl border-4 border-pop-dark shadow-bouncy-lg animate-float max-w-sm w-full">
+                            <a href="https://ibb.co.com/Wv4F2HSB" target="_blank" rel="noopener noreferrer" class="block overflow-hidden rounded-2xl">
+                                <img src="https://i.ibb.co.com/hFJHmgp2/Desain-tanpa-judul-9.png" 
+                                     alt="Ilustrasi Kegiatan Ekonomi Siswa SD" 
+                                     onerror="this.onerror=null; this.src='https://placehold.co/500x400/FFD166/073B4C?text=Ilustrasi+Kegiatan+Ekonomi+SD';"
+                                     class="w-full h-auto object-cover rounded-2xl">
+                            </a>
+                            <div class="mt-2 text-center text-pop-dark font-bold text-sm">
+                                <i class="fa-solid fa-face-smile-beam text-pop-orange mr-1"></i> Belajar Bersama Ibu Guru dan Teman-Teman!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Petunjuk Penggunaan Multimedia (Collapsible / Card) -->
+            <div id="guide-box" class="bg-white rounded-3xl p-6 border-4 border-pop-yellow shadow-bouncy mb-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl sm:text-2xl font-bold text-pop-dark flex items-center gap-2">
+                        <span class="w-9 h-9 rounded-xl bg-pop-yellow flex items-center justify-center text-pop-dark"><i class="fa-solid fa-compass"></i></span>
+                        Petunjuk Penggunaan Multimedia
+                    </h3>
+                    <span class="text-xs font-bold bg-blue-100 text-pop-blue px-3 py-1 rounded-full">Panduan Siswa</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                    <div class="bg-blue-50 p-4 rounded-2xl border-2 border-blue-200 flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-2xl bg-pop-blue text-white text-base flex items-center justify-center shrink-0 shadow-sm"><i class="fa-solid fa-rocket"></i></div>
+                        <p class="font-semibold text-gray-700">Klik tombol <b>Mulai Belajar</b> atau pilih kartu menu di bawah ini secara berurutan.</p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-2xl border-2 border-green-200 flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-2xl bg-pop-green text-pop-dark text-base flex items-center justify-center shrink-0 shadow-sm"><i class="fa-solid fa-volume-high"></i></div>
+                        <p class="font-semibold text-gray-700">Pastikan <b>Audio Aktif</b> di pojok kanan atas agar belajar lebih seru dengan efek suara!</p>
+                    </div>
+                    <div class="bg-yellow-50 p-4 rounded-2xl border-2 border-yellow-200 flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-2xl bg-pop-yellow text-pop-dark text-base flex items-center justify-center shrink-0 shadow-sm"><i class="fa-solid fa-trophy"></i></div>
+                        <p class="font-semibold text-gray-700">Coba semua <b>Simulasi</b> dan <b>Permainan</b> sebelum mengerjakan kuis untuk meraih sertifikat.</p>
+                    </div>
+                    <div class="bg-pink-50 p-4 rounded-2xl border-2 border-pink-200 flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-2xl bg-pop-pink text-white text-base flex items-center justify-center shrink-0 shadow-sm"><i class="fa-solid fa-note-sticky"></i></div>
+                        <p class="font-semibold text-gray-700">Tuliskan perasaan dan pesan belajarmu di <b>Papan Refleksi</b> bersama teman sekelas!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Navigasi Cepat -->
+            <div class="mb-4 flex items-center justify-between">
+                <h3 class="text-2xl font-bold text-pop-dark flex items-center gap-2">
+                    <i class="fa-solid fa-grid-2 text-pop-pink"></i> Peta Petualangan Belajar
+                </h3>
+                <span class="text-sm font-bold text-gray-500">Pilih menu untuk membuka</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Card 1: Tujuan Pembelajaran -->
+                <button onclick="navigateTo('tujuan')" class="btn-bouncy text-left bg-white p-6 rounded-3xl border-4 border-pop-blue shadow-bouncy-primary hover:bg-blue-50/50 group">
+                    <div class="w-14 h-14 rounded-2xl bg-pop-blue text-white text-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <span class="text-xs font-extrabold text-pop-blue uppercase tracking-wider">Langkah 1</span>
+                    <h4 class="text-xl font-bold text-pop-dark mt-1">Tujuan Pembelajaran</h4>
+                    <p class="text-sm text-gray-600 mt-2 font-semibold">Target kompetensi yang akan kita capai hari ini.</p>
+                </button>
+
+                <!-- Card 2: Pertanyaan Pemantik -->
+                <button onclick="navigateTo('pemantik')" class="btn-bouncy text-left bg-white p-6 rounded-3xl border-4 border-pop-orange shadow-bouncy hover:bg-orange-50/50 group">
+                    <div class="w-14 h-14 rounded-2xl bg-pop-orange text-white text-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <span class="text-xs font-extrabold text-pop-orange uppercase tracking-wider">Langkah 2</span>
+                    <h4 class="text-xl font-bold text-pop-dark mt-1">Pertanyaan Pemantik</h4>
+                    <p class="text-sm text-gray-600 mt-2 font-semibold">Buka kartu misteri dan asah rasa ingin tahumu!</p>
+                </button>
+
+                <!-- Card 3: Materi Belajar -->
+                <button onclick="navigateTo('materi')" class="btn-bouncy text-left bg-white p-6 rounded-3xl border-4 border-pop-green shadow-bouncy-success hover:bg-green-50/50 group">
+                    <div class="w-14 h-14 rounded-2xl bg-pop-green text-pop-dark text-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <span class="text-xs font-extrabold text-emerald-600 uppercase tracking-wider">Langkah 3</span>
+                    <h4 class="text-xl font-bold text-pop-dark mt-1">Materi Interaktif</h4>
+                    <p class="text-sm text-gray-600 mt-2 font-semibold">Pelajari produksi, distribusi, dan konsumsi.</p>
+                </button>
+
+                <!-- Card 4: Simulasi -->
+                <button onclick="navigateTo('simulasi')" class="btn-bouncy text-left bg-white p-6 rounded-3xl border-4 border-purple-500 shadow-bouncy hover:bg-purple-50/50 group">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-500 text-white text-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-industry"></i>
+                    </div>
+                    <span class="text-xs font-extrabold text-purple-600 uppercase tracking-wider">Langkah 4</span>
+                    <h4 class="text-xl font-bold text-pop-dark mt-1">Role Playing</h4>
+                    <p class="text-sm text-gray-600 mt-2 font-semibold">Praktik langsung mengelola alur kegiatan ekonomi!</p>
+                </button>
+
+                <!-- Card 5: Games Edukatif -->
+                <button onclick="navigateTo('games')" class="btn-bouncy text-left bg-white p-6 rounded-3xl border-4 border-pop-yellow shadow-bouncy-warning hover:bg-yellow-50/50 group">
+                    <div class="w-14 h-14 rounded-2xl bg-pop-yellow text-pop-dark text-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <span class="text-xs font-extrabold text-amber-600 uppercase tracking-wider">Langkah 5</span>
+                    <h4 class="text-xl font-bold text-pop-dark mt-1">Permainan Sortir Ekonomi</h4>
+                    <p class="text-sm text-gray-600 mt-2 font-semibold">Kelompokkan aktivitas ekonomi ke keranjang yang tepat.</p>
+                </button>
+
+                <!-- Card 6: Kuis Interaktif -->
+                <button onclick="navigateTo('kuis')" class="btn-bouncy text-left bg-white p-6 rounded-3xl border-4 border-pop-pink shadow-bouncy-danger hover:bg-pink-50/50 group">
+                    <div class="w-14 h-14 rounded-2xl bg-pop-pink text-white text-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <span class="text-xs font-extrabold text-pop-pink uppercase tracking-wider">Langkah 6</span>
+                    <h4 class="text-xl font-bold text-pop-dark mt-1">Kuis dan Sertifikat</h4>
+                    <p class="text-sm text-gray-600 mt-2 font-semibold">Uji pemahamanmu (Mudah, Sedang, Sulit) dan raih sertifikat!</p>
+                </button>
+
+                <!-- Card 7: Kesimpulan -->
+                <button onclick="navigateTo('kesimpulan')" class="btn-bouncy text-left bg-white p-6 rounded-3xl border-4 border-teal-500 shadow-bouncy hover:bg-teal-50/50 group">
+                    <div class="w-14 h-14 rounded-2xl bg-teal-500 text-white text-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <span class="text-xs font-extrabold text-teal-600 uppercase tracking-wider">Langkah 7</span>
+                    <h4 class="text-xl font-bold text-pop-dark mt-1">Kesimpulan Materi</h4>
+                    <p class="text-sm text-gray-600 mt-2 font-semibold">Rangkuman inti perjalanan kegiatan ekonomi.</p>
+                </button>
+
+                <!-- Card 8: Papan Refleksi -->
+                <button onclick="navigateTo('refleksi')" class="btn-bouncy text-left bg-white p-6 rounded-3xl border-4 border-indigo-500 shadow-bouncy hover:bg-indigo-50/50 group">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-500 text-white text-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-note-sticky"></i>
+                    </div>
+                    <span class="text-xs font-extrabold text-indigo-600 uppercase tracking-wider">Langkah 8</span>
+                    <h4 class="text-xl font-bold text-pop-dark mt-1">Papan Refleksi</h4>
+                    <p class="text-sm text-gray-600 mt-2 font-semibold">Tempel catatan tempel perasaan dan pesan belajarmu.</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 3. MENU TUJUAN PEMBELAJARAN                -->
+        <!-- ========================================== -->
+        <section id="section-tujuan" class="page-section">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border-4 border-pop-blue shadow-bouncy-lg">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b-4 border-dashed border-gray-200 pb-6 mb-8">
+                    <div>
+                        <span class="px-3 py-1 bg-blue-100 text-pop-blue rounded-full font-extrabold text-xs uppercase">Kurikulum Merdeka • Fase B (Kelas IV)</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-pop-dark mt-2 flex items-center gap-3">
+                            <i class="fa-solid fa-bullseye text-pop-pink"></i>
+                            Tujuan Pembelajaran
+                        </h2>
+                    </div>
+                    <div class="bg-pop-yellow/30 border-2 border-pop-yellow px-4 py-2 rounded-2xl flex items-center gap-3">
+                        <i class="fa-solid fa-chalkboard-user text-2xl text-pop-dark"></i>
+                        <div class="text-xs font-bold text-pop-dark">
+                            <div>Capaian Pembelajaran IPAS:</div>
+                            <div class="text-gray-600">Pemahaman Sosial & Ekonomi</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 Kartu Target Kompetensi -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-blue-50 rounded-3xl p-6 border-3 border-pop-blue relative">
+                        <div class="w-12 h-12 rounded-2xl bg-pop-blue text-white font-display font-bold text-xl flex items-center justify-center mb-4 shadow-sm">1</div>
+                        <h3 class="text-xl font-bold text-pop-dark mb-2">Memahami Konsep</h3>
+                        <p class="text-gray-700 font-semibold leading-relaxed">
+                            Kamu dapat menceritakan arti dan perbedaan kegiatan <b>produksi, distribusi, dan konsumsi</b> menggunakan bahasamu sendiri dengan tepat.
+                        </p>
+                    </div>
+
+                    <div class="bg-green-50 rounded-3xl p-6 border-3 border-pop-green relative">
+                        <div class="w-12 h-12 rounded-2xl bg-pop-green text-pop-dark font-display font-bold text-xl flex items-center justify-center mb-4 shadow-sm">2</div>
+                        <h3 class="text-xl font-bold text-pop-dark mb-2">Menghubungkan Pengalaman</h3>
+                        <p class="text-gray-700 font-semibold leading-relaxed">
+                            Kamu dapat menemukan contoh peran <b>produsen, distributor, dan konsumen</b> yang ada di rumah, sekolah, maupun lingkungan sekitarmu.
+                        </p>
+                    </div>
+
+                    <div class="bg-yellow-50 rounded-3xl p-6 border-3 border-pop-yellow relative">
+                        <div class="w-12 h-12 rounded-2xl bg-pop-yellow text-pop-dark font-display font-bold text-xl flex items-center justify-center mb-4 shadow-sm">3</div>
+                        <h3 class="text-xl font-bold text-pop-dark mb-2">Manfaat dan Sikap Bijak</h3>
+                        <p class="text-gray-700 font-semibold leading-relaxed">
+                            Kamu memahami pentingnya saling bekerja sama serta membiasakan diri hidup hemat dan menghargai hasil kerja orang lain.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Kotak Manfaat Belajar -->
+                <div class="bg-gradient-to-r from-pop-dark to-[#0E5A73] text-white rounded-3xl p-6 flex flex-col sm:flex-row items-center gap-6">
+                    <div class="w-16 h-16 rounded-2xl bg-pop-yellow text-pop-dark text-3xl flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="flex-grow text-center sm:text-left">
+                        <h4 class="text-xl font-bold text-pop-yellow">Mengapa Materi Ini Penting untukmu?</h4>
+                        <p class="text-sm sm:text-base text-white/90 mt-1 font-medium">
+                            Dengan memahami kegiatan ekonomi, kamu akan tahu bahwa setiap makanan, buku, dan mainan yang kamu gunakan membutuhkan kerja keras banyak orang. Kamu pun dapat menjadi konsumen yang cerdas dan bijak!
+                        </p>
+                    </div>
+                    <button onclick="navigateTo('pemantik')" class="btn-bouncy px-6 py-3 rounded-2xl bg-pop-green text-pop-dark font-display font-bold whitespace-nowrap shadow-bouncy-success">
+                        Lanjut: Pemantik <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 4. MENU PERTANYAAN PEMANTIK                -->
+        <!-- ========================================== -->
+        <section id="section-pemantik" class="page-section">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border-4 border-pop-orange shadow-bouncy-lg">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="px-3 py-1 bg-orange-100 text-pop-orange rounded-full font-extrabold text-xs uppercase">Pembelajaran Mendalam • Fokus dan Rasa Ingin Tahu</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-pop-dark mt-2">
+                        Ayo Berpikir dan Tebak Misterinya!
+                    </h2>
+                    <p class="text-gray-600 font-semibold mt-2">
+                        Tarik napas dalam-dalam, amati benda di sekitarmu, lalu klik kedua kartu di bawah ini untuk membuka rahasianya!
+                    </p>
+                </div>
+
+                <!-- Aktivitas Mindfulness Singkat -->
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-amber-400 text-pop-dark flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-lungs"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-pop-dark">Momen Fokus Sejenak (Kesadaran Penuh)</h4>
+                            <p class="text-sm text-gray-700">Lihatlah sepatu atau pensil yang kamu pakai sekarang. Siapa saja yang berjasa membuatnya hingga sampai di mejamu?</p>
+                        </div>
+                    </div>
+                    <button onclick="playMindfulnessChime()" class="btn-bouncy px-4 py-2 rounded-xl bg-amber-400 text-pop-dark font-bold text-sm shrink-0 shadow-sm">
+                        <i class="fa-solid fa-bell mr-1"></i> Bunyikan Bel Fokus
+                    </button>
+                </div>
+
+                <!-- 2 Kartu Interaktif Flip Card -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <!-- Flip Card 1 -->
+                    <div class="flip-card h-80 cursor-pointer perspective-1000" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <!-- Sisi Depan -->
+                            <div class="flip-card-front bg-gradient-to-br from-pop-blue to-cyan-600 text-white p-8 border-4 border-pop-dark shadow-bouncy flex flex-col items-center justify-center text-center">
+                                <div class="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center text-4xl mb-4 animate-bounce">
+                                    <i class="fa-solid fa-bread-slice"></i>
+                                </div>
+                                <span class="px-3 py-1 bg-pop-yellow text-pop-dark rounded-full text-xs font-extrabold mb-3">KARTU PEMANTIK 1</span>
+                                <h3 class="text-2xl font-bold">Misteri Roti Sarapan Pagi</h3>
+                                <p class="text-sm mt-3 text-white/90 font-semibold">
+                                    "Bagaimana tepung gandum di pabrik bisa berubah menjadi roti manis di meja makanmu?"
+                                </p>
+                                <div class="mt-5 text-xs font-bold bg-black/20 px-4 py-2 rounded-full">
+                                    <i class="fa-solid fa-hand-pointer mr-1"></i> Klik kartu untuk membalik!
+                                </div>
+                            </div>
+                            <!-- Sisi Belakang -->
+                            <div class="flip-card-back bg-blue-50 text-pop-dark p-8 border-4 border-pop-blue shadow-bouncy flex flex-col justify-center">
+                                <div class="flex items-center gap-2 text-pop-blue font-bold text-sm mb-2">
+                                    <i class="fa-solid fa-lightbulb"></i> JAWABAN DAN WAWASAN:
+                                </div>
+                                <h4 class="text-xl font-bold mb-3">Ada 3 Tahap Utama!</h4>
+                                <ul class="space-y-2 text-sm font-semibold text-gray-700">
+                                    <li><i class="fa-solid fa-check-circle text-pop-green mr-2"></i><b>Pembuatan (Produksi):</b> Pembuat roti mengolah tepung dan telur menjadi roti.</li>
+                                    <li><i class="fa-solid fa-check-circle text-pop-blue mr-2"></i><b>Pengantaran (Distribusi):</b> Kurir mengantar roti ke warung atau pasar swalayan.</li>
+                                    <li><i class="fa-solid fa-check-circle text-pop-pink mr-2"></i><b>Pemakaian (Konsumsi):</b> Kamu membeli dan memakan roti itu saat sarapan!</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flip Card 2 -->
+                    <div class="flip-card h-80 cursor-pointer perspective-1000" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <!-- Sisi Depan -->
+                            <div class="flip-card-front bg-gradient-to-br from-pop-pink to-rose-600 text-white p-8 border-4 border-pop-dark shadow-bouncy flex flex-col items-center justify-center text-center">
+                                <div class="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center text-4xl mb-4 animate-bounce">
+                                    <i class="fa-solid fa-truck-fast"></i>
+                                </div>
+                                <span class="px-3 py-1 bg-pop-yellow text-pop-dark rounded-full text-xs font-extrabold mb-3">KARTU PEMANTIK 2</span>
+                                <p class="text-sm sm:text-base mt-2 text-white/95 font-semibold">
+                                    "Bayangkan jika petani menanam padi di desa, tetapi tidak ada truk atau pedagang yang membawanya ke kota. Apa yang terjadi?"
+                                </p>
+                                <div class="mt-5 text-xs font-bold bg-black/20 px-4 py-2 rounded-full">
+                                    <i class="fa-solid fa-hand-pointer mr-1"></i> Klik kartu untuk membalik!
+                                </div>
+                            </div>
+                            <!-- Sisi Belakang -->
+                            <div class="flip-card-back bg-pink-50 text-pop-dark p-8 border-4 border-pop-pink shadow-bouncy flex flex-col justify-center">
+                                <div class="flex items-center gap-2 text-pop-pink font-bold text-sm mb-2">
+                                    <i class="fa-solid fa-lightbulb"></i> JAWABAN DAN WAWASAN:
+                                </div>
+                                <h4 class="text-xl font-bold mb-3">Rantai Ekonomi Akan Terputus!</h4>
+                                <p class="text-sm font-semibold text-gray-700 leading-relaxed mb-3">
+                                    Hasil panen petani akan menumpuk dan membusuk di desa, sedangkan masyarakat di kota akan kesulitan mendapatkan beras untuk makan.
+                                </p>
+                                <div class="p-3 bg-white rounded-xl border border-pink-200 text-xs font-bold text-pop-dark">
+                                    Kesimpulan: Produksi, distribusi, dan konsumsi saling membutuhkan satu sama lain!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-4 border-t-2 border-gray-100">
+                    <button onclick="navigateTo('tujuan')" class="btn-bouncy px-5 py-3 rounded-2xl bg-gray-200 text-pop-dark font-display font-bold">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Sebelumnya
+                    </button>
+                    <button onclick="navigateTo('materi')" class="btn-bouncy px-6 py-3 rounded-2xl bg-pop-green text-pop-dark font-display font-bold shadow-bouncy-success">
+                        Lanjut: Materi Belajar <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 5. MENU MATERI BELAJAR INTERAKTIF (SUB-TAB)-->
+        <!-- ========================================== -->
+        <section id="section-materi" class="page-section">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border-4 border-pop-green shadow-bouncy-lg">
+                <div class="text-center max-w-3xl mx-auto mb-6">
+                    <span class="px-3 py-1 bg-green-100 text-emerald-700 rounded-full font-extrabold text-xs uppercase">Eksplorasi Konsep Utama</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-pop-dark mt-2">
+                        3 Pilar Kegiatan Ekonomi
+                    </h2>
+                    <p class="text-gray-600 font-semibold mt-1">
+                        Klik setiap tab di bawah ini untuk mempelajari peran masing-masing kegiatan ekonomi!
+                    </p>
+                </div>
+
+                <!-- Sub-Tab Navigasi Internal -->
+                <div class="flex flex-wrap justify-center gap-3 mb-8">
+                    <button onclick="switchMateriTab('produksi')" id="tab-btn-produksi" class="materi-tab-btn btn-bouncy px-6 py-3.5 rounded-2xl bg-pop-blue text-white font-display font-bold text-base sm:text-lg shadow-bouncy-primary flex items-center gap-2">
+                        <i class="fa-solid fa-hammer"></i> 1. Produksi
+                    </button>
+                    <button onclick="switchMateriTab('distribusi')" id="tab-btn-distribusi" class="materi-tab-btn btn-bouncy px-6 py-3.5 rounded-2xl bg-gray-100 text-gray-600 font-display font-bold text-base sm:text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-truck"></i> 2. Distribusi
+                    </button>
+                    <button onclick="switchMateriTab('konsumsi')" id="tab-btn-konsumsi" class="materi-tab-btn btn-bouncy px-6 py-3.5 rounded-2xl bg-gray-100 text-gray-600 font-display font-bold text-base sm:text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-bag-shopping"></i> 3. Konsumsi
+                    </button>
+                    <button onclick="switchMateriTab('alur')" id="tab-btn-alur" class="materi-tab-btn btn-bouncy px-6 py-3.5 rounded-2xl bg-gray-100 text-gray-600 font-display font-bold text-base sm:text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-arrows-spin"></i> 4. Hubungan Ketiganya
+                    </button>
+                </div>
+
+                <!-- Konten Sub-Tab 1: Produksi -->
+                <div id="materi-content-produksi" class="materi-tab-content">
+                    <div class="bg-blue-50 rounded-3xl p-6 sm:p-8 border-3 border-pop-blue grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-5 flex flex-col items-center text-center bg-white p-6 rounded-3xl border-2 border-blue-200 shadow-sm">
+                            <!-- Ilustrasi SVG Produksi -->
+                            <svg class="w-40 h-40 mb-3" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="100" cy="100" r="90" fill="#E0F2FE"/>
+                                <rect x="45" y="95" width="110" height="65" rx="10" fill="#118AB2"/>
+                                <polygon points="45,95 75,65 75,95" fill="#073B4C"/>
+                                <polygon points="75,95 105,65 105,95" fill="#073B4C"/>
+                                <polygon points="105,95 135,65 135,95" fill="#073B4C"/>
+                                <rect x="130" y="45" width="16" height="50" rx="4" fill="#EF476F"/>
+                                <circle cx="138" cy="30" r="10" fill="#CBD5E1"/>
+                                <circle cx="150" cy="20" r="14" fill="#E2E8F0"/>
+                                <rect x="65" y="115" width="25" height="25" rx="4" fill="#FFD166"/>
+                                <rect x="105" y="115" width="25" height="25" rx="4" fill="#FFD166"/>
+                            </svg>
+                            <span class="px-4 py-1 bg-pop-blue text-white rounded-full font-bold text-sm">Pelaku: PRODUSEN</span>
+                        </div>
+                        <div class="lg:col-span-7 space-y-4">
+                            <h3 class="text-2xl sm:text-3xl font-bold text-pop-dark">Apakah Kegiatan Produksi Itu?</h3>
+                            <p class="text-base sm:text-lg text-gray-700 font-semibold leading-relaxed">
+                                <b>Produksi</b> adalah kegiatan menghasilkan barang atau jasa, ataupun menambah nilai guna suatu barang untuk memenuhi kebutuhan manusia. Orang atau lembaga yang melakukan kegiatan produksi disebut <b>produsen</b>.
+                            </p>
+                            <div class="bg-white p-4 rounded-2xl border-2 border-blue-200">
+                                <h4 class="font-bold text-pop-blue mb-2"><i class="fa-solid fa-list-check mr-1"></i> Contoh Nyata di Sekitar Kita:</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-semibold">
+                                    <div class="p-2.5 bg-blue-50 rounded-xl flex items-center gap-2">
+                                        <span class="text-xl">🌾</span> Petani menanam padi di sawah.
+                                    </div>
+                                    <div class="p-2.5 bg-blue-50 rounded-xl flex items-center gap-2">
+                                        <span class="text-xl">🪑</span> Pengrajin kayu membuat meja dan kursi.
+                                    </div>
+                                    <div class="p-2.5 bg-blue-50 rounded-xl flex items-center gap-2">
+                                        <span class="text-xl">👗</span> Penjahit menjahit kain menjadi baju seragam.
+                                    </div>
+                                    <div class="p-2.5 bg-blue-50 rounded-xl flex items-center gap-2">
+                                        <span class="text-xl">💇‍♂️</span> Tukang cukur memberikan jasa potong rambut.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konten Sub-Tab 2: Distribusi -->
+                <div id="materi-content-distribusi" class="materi-tab-content hidden">
+                    <div class="bg-amber-50 rounded-3xl p-6 sm:p-8 border-3 border-pop-yellow grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-5 flex flex-col items-center text-center bg-white p-6 rounded-3xl border-2 border-amber-200 shadow-sm">
+                            <!-- Ilustrasi SVG Distribusi -->
+                            <svg class="w-40 h-40 mb-3" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="100" cy="100" r="90" fill="#FEF3C7"/>
+                                <rect x="30" y="75" width="95" height="55" rx="8" fill="#F78C6B"/>
+                                <path d="M125 90H155L170 110V130H125V90Z" fill="#FFD166"/>
+                                <circle cx="60" cy="135" r="15" fill="#073B4C"/>
+                                <circle cx="60" cy="135" r="7" fill="#CBD5E1"/>
+                                <circle cx="145" cy="135" r="15" fill="#073B4C"/>
+                                <circle cx="145" cy="135" r="7" fill="#CBD5E1"/>
+                                <rect x="45" y="90" width="60" height="25" rx="4" fill="#FFFFFF" opacity="0.8"/>
+                            </svg>
+                            <span class="px-4 py-1 bg-pop-orange text-white rounded-full font-bold text-sm">Pelaku: DISTRIBUTOR</span>
+                        </div>
+                        <div class="lg:col-span-7 space-y-4">
+                            <h3 class="text-2xl sm:text-3xl font-bold text-pop-dark">Apakah Kegiatan Distribusi Itu?</h3>
+                            <p class="text-base sm:text-lg text-gray-700 font-semibold leading-relaxed">
+                                <b>Distribusi</b> adalah kegiatan menyalurkan atau mengantarkan barang dan jasa dari produsen kepada konsumen. Pihak yang menyalurkan barang disebut <b>distributor</b>.
+                            </p>
+                            <div class="bg-white p-4 rounded-2xl border-2 border-amber-200">
+                                <h4 class="font-bold text-amber-600 mb-2"><i class="fa-solid fa-list-check mr-1"></i> Contoh Nyata di Sekitar Kita:</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-semibold">
+                                    <div class="p-2.5 bg-amber-50 rounded-xl flex items-center gap-2">
+                                        <span class="text-xl">🚚</span> Sopir truk mengangkut sayur dari desa ke pasar kota.
+                                    </div>
+                                    <div class="p-2.5 bg-amber-50 rounded-xl flex items-center gap-2">
+                                        <span class="text-xl">🏪</span> Pedagang warung menjual beras dan telur.
+                                    </div>
+                                    <div class="p-2.5 bg-amber-50 rounded-xl flex items-center gap-2">
+                                        <span class="text-xl">🛵</span> Kurir paket mengantar pesanan belanja daring.
+                                    </div>
+                                    <div class="p-2.5 bg-amber-50 rounded-xl flex items-center gap-2">
+                                        <span class="text-xl">🚢</span> Kapal kargo mengirim barang antarpulau.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konten Sub-Tab 3: Konsumsi -->
+                <div id="materi-content-konsumsi" class="materi-tab-content hidden">
+                    <div class="bg-pink-50 rounded-3xl p-6 sm:p-8 border-3 border-pop-pink grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-5 flex flex-col items-center text-center bg-white p-6 rounded-3xl border-2 border-pink-200 shadow-sm">
+                            <!-- Ilustrasi SVG Konsumsi -->
+                            <svg class="w-40 h-40 mb-3" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="100" cy="100" r="90" fill="#FCE7F3"/>
+                                <path d="M60 75H140L132 150H68L60 75Z" fill="#EF476F"/>
+                                <path d="M80 75V60C80 48.9543 88.9543 40 100 40C111.046 40 120 48.9543 120 60V75" stroke="#073B4C" stroke-width="8" stroke-linecap="round"/>
+                                <circle cx="100" cy="112" r="18" fill="#FFD166"/>
+                                <path d="M92 112L98 118L110 106" stroke="#073B4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="px-4 py-1 bg-pop-pink text-white rounded-full font-bold text-sm">Pelaku: KONSUMEN</span>
+                        </div>
+                        <div class="lg:col-span-7 space-y-4">
+                            <h3 class="text-2xl sm:text-3xl font-bold text-pop-dark">Apakah Kegiatan Konsumsi Itu?</h3>
+                            <p class="text-base sm:text-lg text-gray-700 font-semibold leading-relaxed">
+                                <b>Konsumsi</b> adalah kegiatan menggunakan, memakai, atau menghabiskan nilai guna barang dan jasa untuk memenuhi kebutuhan hidup. Orang yang melakukan konsumsi disebut <b>konsumen</b>.
+                            </p>
+                            <div class="bg-white p-4 rounded-2xl border-2 border-pink-200">
+                                <h4 class="font-bold text-pop-pink mb-2"><i class="fa-solid fa-list-check mr-1"></i> Contoh Nyata di Sekitar Kita:</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-semibold">
+                                    <div class="p-2.5 bg-pink-50 rounded-xl flex items-center gap-2">
+                                        <span class="text-xl">🍱</span> Siswa memakan bekal nasi goreng di sekolah.
+                                    </div>
+                                    <div class="p-2.5 bg-pink-50 rounded-xl flex items-center gap-2">
+                                        <span class="text-xl">👟</span> Memakai sepatu dan seragam sekolah baru.
+                                    </div>
+                                    <div class="p-2.5 bg-pink-50 rounded-xl flex items-center gap-2">
+                                        <span class="text-xl">🩺</span> Berobat ke dokter saat sedang sakit.
+                                    </div>
+                                    <div class="p-2.5 bg-pink-50 rounded-xl flex items-center gap-2">
+                                        <span class="text-xl">📚</span> Membaca buku cerita dan menulis di buku tulis.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konten Sub-Tab 4: Hubungan Ketiganya -->
+                <div id="materi-content-alur" class="materi-tab-content hidden">
+                    <div class="bg-emerald-50 rounded-3xl p-6 sm:p-8 border-3 border-pop-green">
+                        <h3 class="text-2xl font-bold text-pop-dark text-center mb-6">Bagaimana Ketiganya Saling Terhubung?</h3>
+                        <div class="flex flex-col md:flex-row items-center justify-center gap-4 text-center">
+                            <div class="bg-white p-5 rounded-3xl border-3 border-pop-blue w-full md:w-1/3 shadow-sm">
+                                <div class="text-4xl mb-2">👨‍🌾</div>
+                                <h4 class="font-bold text-lg text-pop-blue">1. PRODUKSI</h4>
+                                <p class="text-sm text-gray-600 font-semibold mt-1">Petani teh memetik daun teh, lalu pabrik mengolahnya menjadi teh celup.</p>
+                            </div>
+                            <div class="text-3xl text-pop-dark rotate-90 md:rotate-0">
+                                <i class="fa-solid fa-circle-arrow-right"></i>
+                            </div>
+                            <div class="bg-white p-5 rounded-3xl border-3 border-pop-orange w-full md:w-1/3 shadow-sm">
+                                <div class="text-4xl mb-2">🚛</div>
+                                <h4 class="font-bold text-lg text-pop-orange">2. DISTRIBUSI</h4>
+                                <p class="text-sm text-gray-600 font-semibold mt-1">Distributor mengirim kotak teh celup ke toko kelontong dan pasar swalayan.</p>
+                            </div>
+                            <div class="text-3xl text-pop-dark rotate-90 md:rotate-0">
+                                <i class="fa-solid fa-circle-arrow-right"></i>
+                            </div>
+                            <div class="bg-white p-5 rounded-3xl border-3 border-pop-pink w-full md:w-1/3 shadow-sm">
+                                <div class="text-4xl mb-2">☕</div>
+                                <h4 class="font-bold text-lg text-pop-pink">3. KONSUMSI</h4>
+                                <p class="text-sm text-gray-600 font-semibold mt-1">Ayah dan ibu membeli teh di toko, lalu menyeduhnya untuk diminum keluarga.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-6 mt-6 border-t-2 border-gray-100">
+                    <button onclick="navigateTo('pemantik')" class="btn-bouncy px-5 py-3 rounded-2xl bg-gray-200 text-pop-dark font-display font-bold">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Sebelumnya
+                    </button>
+                    <button onclick="navigateTo('simulasi')" class="btn-bouncy px-6 py-3 rounded-2xl bg-purple-600 text-white font-display font-bold shadow-bouncy">
+                        Lanjut: Simulasi Pabrik <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 6. MENU SIMULASI INTERAKTIF                -->
+        <!-- ========================================== -->
+        <section id="section-simulasi" class="page-section">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border-4 border-purple-500 shadow-bouncy-lg">
+                <div class="text-center max-w-3xl mx-auto mb-6">
+                    <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full font-extrabold text-xs uppercase">Bermain Peran • Praktik Ekonomi</span>
+                    <h2 id="sim-main-title" class="text-3xl sm:text-4xl font-bold text-pop-dark mt-2">
+                        Simulasi Pabrik Jus Jeruk Segar 🍊
+                    </h2>
+                    <p id="sim-main-desc" class="text-gray-600 font-semibold mt-1">
+                        Jadilah manajer ekonomi! Kendalikan mesin <b>produksi</b>, truk <b>distribusi</b>, dan toko <b>konsumsi</b> untuk mendapatkan koin kepuasan pelanggan!
+                    </p>
+                </div>
+
+                <!-- Pilihan Mode Role Playing: Pabrik Jus Jeruk, Pabrik Roti Manis, Pabrik Sabun Cuci Tangan & Pabrik Buku Tulis -->
+                <div class="flex flex-wrap justify-center gap-3 mb-8">
+                    <button id="btn-sim-mode-jus" onclick="switchSimMode('jus')" class="btn-bouncy px-6 py-3 rounded-2xl bg-pop-orange text-white border-3 border-pop-dark font-display font-bold text-base shadow-bouncy flex items-center gap-2">
+                        <span>🍊</span> Pabrik Jus Jeruk
+                    </button>
+                    <button id="btn-sim-mode-roti" onclick="switchSimMode('roti')" class="btn-bouncy px-6 py-3 rounded-2xl bg-gray-100 text-gray-600 border-3 border-gray-300 font-display font-bold text-base flex items-center gap-2">
+                        <span>🍞</span> Pabrik Roti Manis
+                    </button>
+                    <button id="btn-sim-mode-sabun" onclick="switchSimMode('sabun')" class="btn-bouncy px-6 py-3 rounded-2xl bg-gray-100 text-gray-600 border-3 border-gray-300 font-display font-bold text-base flex items-center gap-2">
+                        <span>🧼</span> Pabrik Sabun Cuci Tangan
+                    </button>
+                    <button id="btn-sim-mode-buku" onclick="switchSimMode('buku')" class="btn-bouncy px-6 py-3 rounded-2xl bg-gray-100 text-gray-600 border-3 border-gray-300 font-display font-bold text-base flex items-center gap-2">
+                        <span>📓</span> Pabrik Buku Tulis
+                    </button>
+                </div>
+
+                <!-- Dashboard Status Simulasi -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-amber-50 border-3 border-amber-400 rounded-2xl p-4 text-center">
+                        <div id="sim-label-bahan" class="text-xs font-extrabold text-amber-700 uppercase">Bahan Baku (Jeruk)</div>
+                        <div id="sim-jeruk" class="text-3xl font-display font-bold text-pop-dark mt-1">10</div>
+                        <div id="sim-unit-bahan" class="text-xs text-gray-500 font-bold">Keranjang</div>
+                    </div>
+                    <div class="bg-blue-50 border-3 border-pop-blue rounded-2xl p-4 text-center">
+                        <div class="text-xs font-extrabold text-pop-blue uppercase">Stok Pabrik (Produksi)</div>
+                        <div id="sim-pabrik" class="text-3xl font-display font-bold text-pop-dark mt-1">0</div>
+                        <div id="sim-unit-pabrik" class="text-xs text-gray-500 font-bold">Botol Jus</div>
+                    </div>
+                    <div class="bg-orange-50 border-3 border-pop-orange rounded-2xl p-4 text-center">
+                        <div class="text-xs font-extrabold text-pop-orange uppercase">Stok Toko (Distribusi)</div>
+                        <div id="sim-toko" class="text-3xl font-display font-bold text-pop-dark mt-1">0</div>
+                        <div id="sim-unit-toko" class="text-xs text-gray-500 font-bold">Botol di Rak</div>
+                    </div>
+                    <div class="bg-green-50 border-3 border-pop-green rounded-2xl p-4 text-center">
+                        <div class="text-xs font-extrabold text-emerald-700 uppercase">Koin Keuntungan</div>
+                        <div id="sim-koin" class="text-3xl font-display font-bold text-emerald-600 mt-1">0</div>
+                        <div class="text-xs text-gray-500 font-bold">Koin Emas</div>
+                    </div>
+                </div>
+
+                <!-- Area Visual Alur Simulasi -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <!-- Stasiun 1: Produksi -->
+                    <div class="bg-blue-50/70 rounded-3xl p-6 border-3 border-pop-blue flex flex-col justify-between text-center">
+                        <div>
+                            <!-- Layar Video Animasi Interaktif Tahap Produksi -->
+                            <div class="bg-slate-900 rounded-2xl border-3 border-pop-dark p-2 mb-4 shadow-md overflow-hidden relative group">
+                                <div class="flex items-center justify-between px-2 py-1 mb-1">
+                                    <span class="flex items-center gap-1.5 text-[10px] font-extrabold text-rose-400">
+                                        <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span> VIDEO LIVE
+                                    </span>
+                                    <span id="badge-anim-produksi" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-700 text-slate-200">SIAP</span>
+                                </div>
+                                <canvas id="canvas-video-produksi" class="w-full h-36 rounded-xl bg-sky-100 block cursor-pointer" title="Klik untuk memutar ulang adegan video Produksi" onclick="replayStageVideo('produksi')"></canvas>
+                                <div class="flex items-center justify-between mt-1.5 px-1">
+                                    <span id="caption-video-produksi" class="text-[11px] font-bold text-slate-300 truncate">Klik tombol di bawah untuk mulai</span>
+                                    <div class="flex gap-1">
+                                        <button onclick="replayStageVideo('produksi')" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold" title="Putar Ulang Video">
+                                            <i class="fa-solid fa-rotate-right"></i>
+                                        </button>
+                                        <button onclick="openVideoTheater('produksi')" class="px-2 py-0.5 rounded bg-pop-blue hover:bg-blue-500 text-white text-[10px] font-bold" title="Perbesar Layar Video">
+                                            <i class="fa-solid fa-expand"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 class="text-xl font-bold text-pop-dark">1. Tahap Produksi</h3>
+                            <p id="sim-desc-produksi" class="text-xs text-gray-600 font-semibold mt-1 mb-4">
+                                Olah 2 keranjang jeruk menjadi 2 botol Jus Segar di pabrik!
+                            </p>
+                        </div>
+                        <div class="space-y-2">
+                            <button id="btn-sim-bahan" onclick="simPanenJeruk()" class="btn-bouncy w-full py-2.5 px-4 rounded-xl bg-amber-400 text-pop-dark font-bold text-sm shadow-sm">
+                                <i class="fa-solid fa-seedling mr-1"></i> Panen +4 Jeruk
+                            </button>
+                            <button id="btn-sim-produksi" onclick="simProduksi()" class="btn-bouncy w-full py-3 px-4 rounded-xl bg-pop-blue text-white font-display font-bold text-base shadow-bouncy-primary">
+                                <i class="fa-solid fa-gears mr-1"></i> Olah Jadi Jus!
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stasiun 2: Distribusi -->
+                    <div class="bg-orange-50/70 rounded-3xl p-6 border-3 border-pop-orange flex flex-col justify-between text-center">
+                        <div>
+                            <!-- Layar Video Animasi Interaktif Tahap Distribusi -->
+                            <div class="bg-slate-900 rounded-2xl border-3 border-pop-dark p-2 mb-4 shadow-md overflow-hidden relative group">
+                                <div class="flex items-center justify-between px-2 py-1 mb-1">
+                                    <span class="flex items-center gap-1.5 text-[10px] font-extrabold text-amber-400">
+                                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span> VIDEO LIVE
+                                    </span>
+                                    <span id="badge-anim-distribusi" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-700 text-slate-200">STANDBY</span>
+                                </div>
+                                <canvas id="canvas-video-distribusi" class="w-full h-36 rounded-xl bg-amber-50 block cursor-pointer" title="Klik untuk memutar ulang adegan video Distribusi" onclick="replayStageVideo('distribusi')"></canvas>
+                                <div class="flex items-center justify-between mt-1.5 px-1">
+                                    <span id="caption-video-distribusi" class="text-[11px] font-bold text-slate-300 truncate">Armada truk siap mengirim</span>
+                                    <div class="flex gap-1">
+                                        <button onclick="replayStageVideo('distribusi')" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold" title="Putar Ulang Video">
+                                            <i class="fa-solid fa-rotate-right"></i>
+                                        </button>
+                                        <button onclick="openVideoTheater('distribusi')" class="px-2 py-0.5 rounded bg-pop-orange hover:bg-orange-500 text-white text-[10px] font-bold" title="Perbesar Layar Video">
+                                            <i class="fa-solid fa-expand"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 class="text-xl font-bold text-pop-dark">2. Tahap Distribusi</h3>
+                            <p id="sim-desc-distribusi" class="text-xs text-gray-600 font-semibold mt-1 mb-4">
+                                Kirim botol jus dari gudang pabrik menuju toko-toko di kota!
+                            </p>
+                        </div>
+                        <div>
+                            <button onclick="simDistribusi()" class="btn-bouncy w-full py-3 px-4 rounded-xl bg-pop-orange text-white font-display font-bold text-base shadow-bouncy">
+                                <i class="fa-solid fa-paper-plane mr-1"></i> Kirim ke Toko!
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stasiun 3: Konsumsi -->
+                    <div class="bg-pink-50/70 rounded-3xl p-6 border-3 border-pop-pink flex flex-col justify-between text-center">
+                        <div>
+                            <!-- Layar Video Animasi Interaktif Tahap Konsumsi -->
+                            <div class="bg-slate-900 rounded-2xl border-3 border-pop-dark p-2 mb-4 shadow-md overflow-hidden relative group">
+                                <div class="flex items-center justify-between px-2 py-1 mb-1">
+                                    <span class="flex items-center gap-1.5 text-[10px] font-extrabold text-emerald-400">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> VIDEO LIVE
+                                    </span>
+                                    <span id="badge-anim-konsumsi" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-700 text-slate-200">MENUNGGU</span>
+                                </div>
+                                <canvas id="canvas-video-konsumsi" class="w-full h-36 rounded-xl bg-pink-50 block cursor-pointer" title="Klik untuk memutar ulang adegan video Konsumsi" onclick="replayStageVideo('konsumsi')"></canvas>
+                                <div class="flex items-center justify-between mt-1.5 px-1">
+                                    <span id="caption-video-konsumsi" class="text-[11px] font-bold text-slate-300 truncate">Pembeli menunggu di toko</span>
+                                    <div class="flex gap-1">
+                                        <button onclick="replayStageVideo('konsumsi')" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold" title="Putar Ulang Video">
+                                            <i class="fa-solid fa-rotate-right"></i>
+                                        </button>
+                                        <button onclick="openVideoTheater('konsumsi')" class="px-2 py-0.5 rounded bg-pop-pink hover:bg-pink-500 text-white text-[10px] font-bold" title="Perbesar Layar Video">
+                                            <i class="fa-solid fa-expand"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 class="text-xl font-bold text-pop-dark">3. Tahap Konsumsi</h3>
+                            <p id="sim-desc-konsumsi" class="text-xs text-gray-600 font-semibold mt-1 mb-4">
+                                Pembeli datang membeli dan meminum jus segar (+10 Koin/botol)!
+                            </p>
+                        </div>
+                        <div>
+                            <button onclick="simKonsumsi()" class="btn-bouncy w-full py-3 px-4 rounded-xl bg-pop-pink text-white font-display font-bold text-base shadow-bouncy-danger">
+                                <i class="fa-solid fa-cart-shopping mr-1"></i> Layani Pembeli!
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Log / Feedback Simulasi Real-time -->
+                <div id="sim-feedback" class="bg-pop-dark text-white rounded-2xl p-4 text-center font-bold text-sm sm:text-base flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-circle-info text-pop-yellow text-xl"></i>
+                    <span>Klik tombol "Olah Jadi Jus!" pada tahap Produksi untuk memulai simulasi!</span>
+                </div>
+
+                <div class="flex justify-between items-center pt-6 mt-6 border-t-2 border-gray-100">
+                    <button onclick="navigateTo('materi')" class="btn-bouncy px-5 py-3 rounded-2xl bg-gray-200 text-pop-dark font-display font-bold">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Sebelumnya
+                    </button>
+                    <button onclick="navigateTo('games')" class="btn-bouncy px-6 py-3 rounded-2xl bg-pop-yellow text-pop-dark border-2 border-pop-dark font-display font-bold shadow-bouncy-warning">
+                        Lanjut: Permainan Sortir <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 8. MENU GAMES EDUKATIF                     -->
+        <!-- ========================================== -->
+        <section id="section-games" class="page-section">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border-4 border-pop-yellow shadow-bouncy-lg">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="px-3 py-1 bg-yellow-100 text-amber-700 rounded-full font-extrabold text-xs uppercase">Gamifikasi • Permainan Sortir</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-pop-dark mt-1">
+                            Sortir Kartu Kegiatan Ekonomi! 🎮
+                        </h2>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-pop-dark text-white px-4 py-2 rounded-2xl font-display font-bold">
+                            Skor: <span id="game-score" class="text-pop-yellow text-xl">0</span> / 15
+                        </div>
+                        <button onclick="initGame()" class="btn-bouncy px-4 py-2 rounded-2xl bg-gray-200 text-pop-dark font-bold text-sm">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Ulangi
+                        </button>
+                    </div>
+                </div>
+
+                <p class="text-gray-600 font-semibold mb-6 bg-blue-50 p-3 rounded-2xl border border-blue-200 text-sm">
+                    <i class="fa-solid fa-hand-pointer text-pop-blue mr-1"></i> <b>Cara Bermain:</b> Seret kartu aktivitas ke kotak kategori yang tepat, <b>ATAU</b> klik kartu aktivitas terlebih dahulu lalu klik kotak tujuan (mudah digunakan pada ponsel atau tablet!).
+                </p>
+
+                <!-- Area Kartu yang Akan Disortir -->
+                <div id="game-cards-pool" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8 min-h-[100px] bg-gray-50 p-4 rounded-3xl border-2 border-dashed border-gray-300">
+                    <!-- Kartu di-render via JS -->
+                </div>
+
+                <!-- 3 Kotak Tujuan (Drop Zones) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Zone Produksi -->
+                    <div id="zone-produksi" ondragover="allowDrop(event)" ondrop="dropCard(event, 'produksi')" onclick="handleZoneClick('produksi')"
+                         class="drop-zone bg-blue-50 rounded-3xl p-5 border-4 border-dashed border-pop-blue min-h-[200px] cursor-pointer transition-all hover:bg-blue-100/70">
+                        <div class="text-center mb-3">
+                            <span class="w-10 h-10 rounded-xl bg-pop-blue text-white inline-flex items-center justify-center text-lg mb-1"><i class="fa-solid fa-hammer"></i></span>
+                            <h3 class="text-xl font-bold text-pop-blue">PRODUKSI</h3>
+                            <p class="text-xs text-gray-500 font-bold">(Membuat / Menghasilkan)</p>
+                        </div>
+                        <div id="zone-items-produksi" class="space-y-2"></div>
+                    </div>
+
+                    <!-- Zone Distribusi -->
+                    <div id="zone-distribusi" ondragover="allowDrop(event)" ondrop="dropCard(event, 'distribusi')" onclick="handleZoneClick('distribusi')"
+                         class="drop-zone bg-orange-50 rounded-3xl p-5 border-4 border-dashed border-pop-orange min-h-[200px] cursor-pointer transition-all hover:bg-orange-100/70">
+                        <div class="text-center mb-3">
+                            <span class="w-10 h-10 rounded-xl bg-pop-orange text-white inline-flex items-center justify-center text-lg mb-1"><i class="fa-solid fa-truck"></i></span>
+                            <h3 class="text-xl font-bold text-pop-orange">DISTRIBUSI</h3>
+                            <p class="text-xs text-gray-500 font-bold">(Menyalurkan / Menjual)</p>
+                        </div>
+                        <div id="zone-items-distribusi" class="space-y-2"></div>
+                    </div>
+
+                    <!-- Zone Konsumsi -->
+                    <div id="zone-konsumsi" ondragover="allowDrop(event)" ondrop="dropCard(event, 'konsumsi')" onclick="handleZoneClick('konsumsi')"
+                         class="drop-zone bg-pink-50 rounded-3xl p-5 border-4 border-dashed border-pop-pink min-h-[200px] cursor-pointer transition-all hover:bg-pink-100/70">
+                        <div class="text-center mb-3">
+                            <span class="w-10 h-10 rounded-xl bg-pop-pink text-white inline-flex items-center justify-center text-lg mb-1"><i class="fa-solid fa-bag-shopping"></i></span>
+                            <h3 class="text-xl font-bold text-pop-pink">KONSUMSI</h3>
+                            <p class="text-xs text-gray-500 font-bold">(Memakai / Menghabiskan)</p>
+                        </div>
+                        <div id="zone-items-konsumsi" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <!-- Pesan Kemenangan Game -->
+                <div id="game-win-banner" class="hidden mt-6 bg-pop-green text-pop-dark p-6 rounded-3xl border-4 border-pop-dark text-center shadow-bouncy">
+                    <h3 class="text-2xl font-bold"><i class="fa-solid fa-trophy text-pop-yellow mr-2"></i> Hebat Sekali! Semua Kartu Berhasil Disortir!</h3>
+                    <p class="font-semibold mt-1">Kamu sudah sangat memahami perbedaan produksi, distribusi, dan konsumsi. Sekarang ayo uji kemampuanmu di bagian kuis!</p>
+                </div>
+
+                <div class="flex justify-between items-center pt-6 mt-6 border-t-2 border-gray-100">
+                    <button onclick="navigateTo('simulasi')" class="btn-bouncy px-5 py-3 rounded-2xl bg-gray-200 text-pop-dark font-display font-bold">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Sebelumnya
+                    </button>
+                    <button onclick="navigateTo('kuis')" class="btn-bouncy px-6 py-3 rounded-2xl bg-pop-pink text-white font-display font-bold shadow-bouncy-danger">
+                        Lanjut: Kuis dan Sertifikat <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 7. MENU KUIS INTERAKTIF & SERTIFIKAT       -->
+        <!-- ========================================== -->
+        <section id="section-kuis" class="page-section">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border-4 border-pop-pink shadow-bouncy-lg">
+                
+                <!-- TAMPILAN 1: LOBBY KUIS (Input Nama & Pilih 3 Level) -->
+                <div id="quiz-lobby" class="max-w-3xl mx-auto text-center">
+                    <span class="px-3 py-1 bg-pink-100 text-pop-pink rounded-full font-extrabold text-xs uppercase">Evaluasi Pembelajaran Berdiferensiasi</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-pop-dark mt-2">
+                        Tantangan Kuis Kegiatan Ekonomi 🏆
+                    </h2>
+                    <p class="text-gray-600 font-semibold mt-2 mb-6">
+                        Masukkan nama lengkapmu untuk dicetak pada <b>Sertifikat Kelulusan</b>, lalu pilih tingkat kesulitan soal!
+                    </p>
+
+                    <!-- Kolom Nama Siswa -->
+                    <div class="bg-blue-50 p-6 rounded-3xl border-3 border-pop-blue mb-8 max-w-md mx-auto">
+                        <label for="student-name-input" class="block text-left font-bold text-pop-dark mb-2">
+                            <i class="fa-solid fa-user-graduate text-pop-blue mr-1"></i> Nama Lengkap Siswa:
+                        </label>
+                        <input type="text" id="student-name-input" placeholder="Contoh: Shaka atau Haflasea" 
+                               class="w-full px-4 py-3 rounded-2xl border-3 border-pop-dark font-bold text-pop-dark focus:outline-none focus:ring-4 focus:ring-pop-yellow">
+                        <p id="name-error-msg" class="hidden text-pop-pink text-xs font-extrabold mt-2 text-left">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Yuk isi namamu dulu sebelum memilih level!
+                        </p>
+                    </div>
+
+                    <!-- 3 Pilihan Level (Mudah, Sedang, Sulit) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                        <button onclick="startQuiz('mudah')" class="btn-bouncy bg-green-50 hover:bg-green-100 p-6 rounded-3xl border-4 border-pop-green shadow-bouncy-success text-center">
+                            <div class="text-4xl mb-2">🌱</div>
+                            <h3 class="text-2xl font-bold text-emerald-700">Level Mudah</h3>
+                            <p class="text-xs font-bold text-gray-600 mt-1">10 Soal Pilihan Ganda</p>
+                            <span class="inline-block mt-3 px-3 py-1 bg-pop-green text-pop-dark rounded-full text-xs font-extrabold">Pemula</span>
+                        </button>
+
+                        <button onclick="startQuiz('sedang')" class="btn-bouncy bg-yellow-50 hover:bg-yellow-100 p-6 rounded-3xl border-4 border-pop-yellow shadow-bouncy-warning text-center">
+                            <div class="text-4xl mb-2">🚀</div>
+                            <h3 class="text-2xl font-bold text-amber-700">Level Sedang</h3>
+                            <p class="text-xs font-bold text-gray-600 mt-1">10 Soal Pilihan Ganda</p>
+                            <span class="inline-block mt-3 px-3 py-1 bg-pop-yellow text-pop-dark rounded-full text-xs font-extrabold">Penjelajah</span>
+                        </button>
+
+                        <button onclick="startQuiz('sulit')" class="btn-bouncy bg-pink-50 hover:bg-pink-100 p-6 rounded-3xl border-4 border-pop-pink shadow-bouncy-danger text-center">
+                            <div class="text-4xl mb-2">👑</div>
+                            <h3 class="text-2xl font-bold text-pop-pink">Level Sulit</h3>
+                            <p class="text-xs font-bold text-gray-600 mt-1">10 Soal Analisis HOTS</p>
+                            <span class="inline-block mt-3 px-3 py-1 bg-pop-pink text-white rounded-full text-xs font-extrabold">Juara Ahli</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAMPILAN 2: ARENA SOAL KUIS -->
+                <div id="quiz-arena" class="hidden max-w-3xl mx-auto">
+                    <!-- Header Arena Kuis -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b-3 border-gray-200">
+                        <div class="flex items-center gap-2">
+                            <span id="quiz-level-badge" class="px-3 py-1 rounded-full bg-pop-blue text-white font-extrabold text-xs uppercase">Level Mudah</span>
+                            <span class="font-bold text-gray-600 text-sm">Soal <span id="quiz-q-num" class="text-pop-dark font-extrabold">1</span> / 10</span>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <div class="bg-pop-yellow/30 px-3 py-1 rounded-xl font-bold text-sm text-pop-dark">
+                                Skor: <span id="quiz-live-score" class="text-pop-pink font-extrabold">0</span>
+                            </div>
+                            <!-- Tombol Keluar / Ganti Level -->
+                            <button onclick="exitQuizToLobby()" class="btn-bouncy px-3 py-1.5 rounded-xl bg-gray-200 hover:bg-gray-300 text-pop-dark font-bold text-xs flex items-center gap-1">
+                                <i class="fa-solid fa-arrow-right-from-bracket"></i> Ganti Level
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="w-full h-3 bg-gray-200 rounded-full overflow-hidden mb-6">
+                        <div id="quiz-progress-bar" class="h-full bg-pop-green transition-all duration-300" style="width: 10%;"></div>
+                    </div>
+
+                    <!-- Pertanyaan -->
+                    <div class="bg-blue-50/60 p-6 rounded-3xl border-3 border-pop-blue mb-6">
+                        <h3 id="quiz-question-text" class="text-xl sm:text-2xl font-bold text-pop-dark leading-snug">
+                            Memuat pertanyaan...
+                        </h3>
+                    </div>
+
+                    <!-- 4 Pilihan Jawaban (A, B, C, D untuk Kelas IV) -->
+                    <div id="quiz-options-container" class="grid grid-cols-1 gap-3 mb-6">
+                        <!-- Tombol opsi di-render via JS -->
+                    </div>
+
+                    <!-- Umpan Balik / Keterangan Penjelasan -->
+                    <div id="quiz-feedback-box" class="hidden rounded-2xl p-5 mb-6 border-3">
+                        <div class="flex items-start gap-3">
+                            <div id="quiz-feedback-icon" class="text-2xl mt-0.5"></div>
+                            <div>
+                                <h4 id="quiz-feedback-title" class="font-bold text-lg"></h4>
+                                <p id="quiz-feedback-desc" class="text-sm font-semibold mt-1"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Selanjutnya -->
+                    <div class="flex justify-end">
+                        <button id="btn-quiz-next" onclick="nextQuizQuestion()" class="hidden btn-bouncy px-8 py-3.5 rounded-2xl bg-pop-blue text-white font-display font-bold text-lg shadow-bouncy-primary flex items-center gap-2">
+                            <span>Soal Selanjutnya</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAMPILAN 3: HASIL & SERTIFIKAT -->
+                <div id="quiz-result" class="hidden max-w-4xl mx-auto text-center">
+                    <div id="certificate-container" class="bg-gradient-to-br from-[#FFFDF5] to-[#FEF3C7] p-6 sm:p-10 rounded-3xl border-8 border-double border-pop-blue shadow-xl relative overflow-hidden mb-6">
+                        <!-- Ornamen Sudut -->
+                        <div class="absolute top-3 left-3 text-pop-yellow text-3xl"><i class="fa-solid fa-award"></i></div>
+                        <div class="absolute top-3 right-3 text-pop-yellow text-3xl"><i class="fa-solid fa-award"></i></div>
+
+                        <div class="uppercase tracking-widest text-xs font-extrabold text-pop-blue mb-1">Sertifikat Penghargaan Belajar</div>
+                        <h3 class="text-3xl sm:text-4xl font-display font-bold text-pop-dark mb-2">BINTANG EKONOMI CILIK</h3>
+                        <p class="text-sm font-semibold text-gray-600">Diberikan dengan bangga kepada:</p>
+
+                        <div id="cert-student-name" class="text-3xl sm:text-5xl font-display font-bold text-pop-pink my-4 underline decoration-wavy decoration-pop-yellow">
+                            Nama Siswa
+                        </div>
+
+                        <p class="text-sm sm:text-base font-semibold text-gray-700 max-w-xl mx-auto">
+                            Telah berhasil menyelesaikan evaluasi pembelajaran <b>IPAS Kelas IV SD</b> pada materi <b>Kegiatan Ekonomi (Produksi, Distribusi, dan Konsumsi)</b> tingkat <span id="cert-level" class="font-extrabold uppercase text-pop-blue">MUDAH</span> dengan nilai:
+                        </p>
+
+                        <div class="my-5 inline-flex items-center gap-4 bg-white px-8 py-4 rounded-3xl border-4 border-pop-green shadow-sm">
+                            <div>
+                                <div class="text-xs font-bold text-gray-500 uppercase">Skor Akhir</div>
+                                <div id="cert-score" class="text-4xl sm:text-5xl font-display font-bold text-emerald-600">100</div>
+                            </div>
+                            <div class="h-12 w-1 bg-gray-200 rounded-full"></div>
+                            <div class="text-left">
+                                <div class="text-xs font-bold text-gray-500 uppercase">Predikat</div>
+                                <div id="cert-predicate" class="text-lg font-extrabold text-pop-dark">Sangat Memuaskan!</div>
+                            </div>
+                        </div>
+
+                        <!-- Kalimat Motivasi -->
+                        <div id="cert-motivation" class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-4 max-w-xl mx-auto text-sm font-bold text-pop-dark italic">
+                            "Luar biasa! Kamu sudah memahami cara barang dibuat, disalurkan, dan dimanfaatkan. Teruslah belajar dan jadilah anak yang bijak!"
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-amber-300 flex justify-between items-center text-xs font-bold text-gray-500">
+                            <span>IPAS SD Kelas IV • Kurikulum Merdeka</span>
+                            <span id="cert-date">Tahun 2026</span>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Aksi Sertifikat -->
+                    <div class="flex flex-wrap justify-center gap-4 no-print">
+                        <button onclick="window.print()" class="btn-bouncy px-6 py-3 rounded-2xl bg-pop-blue text-white font-display font-bold shadow-bouncy-primary flex items-center gap-2">
+                            <i class="fa-solid fa-print"></i> Cetak / Simpan PDF Sertifikat
+                        </button>
+                        <button onclick="exitQuizToLobby()" class="btn-bouncy px-6 py-3 rounded-2xl bg-pop-yellow text-pop-dark border-2 border-pop-dark font-display font-bold shadow-bouncy-warning flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i> Coba Level Lain
+                        </button>
+                        <button onclick="navigateTo('kesimpulan')" class="btn-bouncy px-6 py-3 rounded-2xl bg-pop-green text-pop-dark font-display font-bold shadow-bouncy-success flex items-center gap-2">
+                            <span>Lanjut: Kesimpulan</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 9. MENU KESIMPULAN                         -->
+        <!-- ========================================== -->
+        <section id="section-kesimpulan" class="page-section">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border-4 border-teal-500 shadow-bouncy-lg">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="px-3 py-1 bg-teal-100 text-teal-700 rounded-full font-extrabold text-xs uppercase">Rangkuman Pembelajaran</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-pop-dark mt-2">
+                        Kesimpulan Materi Hari Ini 📝
+                    </h2>
+                    <p class="text-gray-600 font-semibold mt-1">
+                        Mari kita ingat kembali poin-poin penting dari petualangan belajar kita!
+                    </p>
+                </div>
+
+                <div class="space-y-4 max-w-4xl mx-auto mb-8">
+                    <div class="bg-blue-50 p-5 rounded-3xl border-3 border-pop-blue flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-pop-blue text-white text-xl flex items-center justify-center shrink-0 mt-1">
+                            <i class="fa-solid fa-1"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-pop-dark">Kegiatan Ekonomi Memenuhi Kebutuhan Hidup</h3>
+                            <p class="text-gray-700 font-semibold text-sm sm:text-base mt-1">
+                                Setiap hari manusia melakukan kegiatan ekonomi untuk memenuhi kebutuhan sandang (pakaian), pangan (makanan), dan papan (tempat tinggal).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-green-50 p-5 rounded-3xl border-3 border-pop-green flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-pop-green text-pop-dark text-xl flex items-center justify-center shrink-0 mt-1">
+                            <i class="fa-solid fa-2"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-pop-dark">Tiga Jenis Kegiatan Ekonomi dan Pelakunya</h3>
+                            <ul class="text-gray-700 font-semibold text-sm sm:text-base mt-1 space-y-1">
+                                <li>• <b>Produksi (produsen):</b> Menghasilkan atau menambah nilai guna barang dan jasa.</li>
+                                <li>• <b>Distribusi (distributor):</b> Menyalurkan barang dari produsen ke konsumen.</li>
+                                <li>• <b>Konsumsi (konsumen):</b> Menggunakan atau menghabiskan nilai guna barang dan jasa.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-yellow-50 p-5 rounded-3xl border-3 border-pop-yellow flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-pop-yellow text-pop-dark text-xl flex items-center justify-center shrink-0 mt-1">
+                            <i class="fa-solid fa-3"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-pop-dark">Saling Ketergantungan dan Sikap Menghargai</h3>
+                            <p class="text-gray-700 font-semibold text-sm sm:text-base mt-1">
+                                Ketiga kegiatan ekonomi saling berkaitan. Kita harus menghargai setiap pekerjaan orang lain dan bersikap hemat (tidak boros) saat mengonsumsi barang.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-4 border-t-2 border-gray-100">
+                    <button onclick="navigateTo('kuis')" class="btn-bouncy px-5 py-3 rounded-2xl bg-gray-200 text-pop-dark font-display font-bold">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Ke Kuis
+                    </button>
+                    <button onclick="navigateTo('refleksi')" class="btn-bouncy px-6 py-3 rounded-2xl bg-indigo-600 text-white font-display font-bold shadow-bouncy">
+                        Lanjut: Papan Refleksi <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 10. MENU PAPAN REFLEKSI KOLABORATIF        -->
+        <!-- ========================================== -->
+        <section id="section-refleksi" class="page-section">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border-4 border-indigo-500 shadow-bouncy-lg">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full font-extrabold text-xs uppercase">Jurnal Refleksi Digital & Evaluasi Diri</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-pop-dark mt-1">
+                            Papan Refleksi Kelas IV 📌
+                        </h2>
+                    </div>
+
+                    <!-- Tombol Pengaturan Koneksi Google Apps Script / Spreadsheet -->
+                    <button onclick="toggleGasModal()" class="btn-bouncy px-4 py-2 rounded-2xl bg-emerald-100 text-emerald-800 border-2 border-emerald-400 font-bold text-xs sm:text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-table"></i>
+                        <span id="gas-status-label">Koneksi Spreadsheet</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Form Input Sticky Note -->
+                    <div class="lg:col-span-5 bg-indigo-50 p-6 rounded-3xl border-3 border-indigo-300 h-fit">
+                        <h3 class="text-xl font-bold text-pop-dark mb-1">Tulis Refleksimu!</h3>
+                        <p class="text-xs text-gray-600 font-semibold mb-4">
+                            Bagaimana perasaanmu setelah belajar kegiatan ekonomi hari ini?
+                        </p>
+
+                        <form id="reflection-form" onsubmit="submitReflection(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-bold text-pop-dark mb-1">Nama Siswa:</label>
+                                <input type="text" id="ref-name" required placeholder="Contoh: Shaka / Haflasea"
+                                       class="w-full px-4 py-2.5 rounded-2xl border-2 border-indigo-300 font-bold text-pop-dark focus:outline-none focus:border-indigo-600 bg-white">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-pop-dark mb-1">Perasaan / Kesan Hari Ini:</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="ref-mood" value="😄 Sangat Senang" checked class="peer sr-only">
+                                        <div class="p-2.5 text-center rounded-2xl bg-white border-2 border-gray-200 peer-checked:border-pop-green peer-checked:bg-green-50 font-bold text-xs">
+                                            <div class="text-2xl mb-1">😄</div>
+                                            Sangat Senang
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="ref-mood" value="🤩 Seru Banget" class="peer sr-only">
+                                        <div class="p-2.5 text-center rounded-2xl bg-white border-2 border-gray-200 peer-checked:border-pop-yellow peer-checked:bg-yellow-50 font-bold text-xs">
+                                            <div class="text-2xl mb-1">🤩</div>
+                                            Seru Banget
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="ref-mood" value="🤔 Ingin Tahu Lagi" class="peer sr-only">
+                                        <div class="p-2.5 text-center rounded-2xl bg-white border-2 border-gray-200 peer-checked:border-pop-blue peer-checked:bg-blue-50 font-bold text-xs">
+                                            <div class="text-2xl mb-1">🤔</div>
+                                            Penasaran
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-pop-dark mb-1">Pesan Refleksi (Hal baru yang dipelajari):</label>
+                                <textarea id="ref-message" rows="3" required placeholder="Tuliskan apa yang paling kamu sukai atau pelajari hari ini..."
+                                          class="w-full px-4 py-2.5 rounded-2xl border-2 border-indigo-300 font-semibold text-pop-dark focus:outline-none focus:border-indigo-600 bg-white"></textarea>
+                            </div>
+
+                            <button type="submit" id="btn-submit-ref" class="btn-bouncy w-full py-3.5 rounded-2xl bg-indigo-600 text-white font-display font-bold text-lg shadow-bouncy flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Tempel ke Papan!
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Papan Sticky Notes Kolaboratif -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-[#F8FAFC] p-6 rounded-3xl border-4 border-dashed border-indigo-300 min-h-[400px]">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="font-bold text-pop-dark flex items-center gap-2">
+                                    <i class="fa-solid fa-thumbtack text-pop-pink"></i> Dinding Catatan Siswa
+                                </h4>
+                                <button onclick="loadReflectionsFromSheet()" class="text-xs font-bold text-indigo-600 hover:underline flex items-center gap-1">
+                                    <i class="fa-solid fa-arrows-rotate"></i> Segarkan Papan
+                                </button>
+                            </div>
+
+                            <!-- Grid Sticky Notes -->
+                            <div id="sticky-notes-board" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- Sticky notes default (Shaka & Haflasea) & dari Spreadsheet akan muncul di sini -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- MODAL PENGATURAN GOOGLE APPS SCRIPT (GAS)  -->
+    <!-- ========================================== -->
+    <div id="gas-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 border-4 border-pop-dark shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b-2 border-gray-200 pb-4 mb-4">
+                <h3 class="text-2xl font-bold text-pop-dark flex items-center gap-2">
+                    <i class="fa-solid fa-database text-emerald-600"></i> Sistem Google Spreadsheet (GAS)
+                </h3>
+                <button onclick="toggleGasModal()" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-pop-dark font-bold">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <p class="text-sm text-gray-700 font-semibold mb-4">
+                Media pembelajaran ini siap terhubung dengan <b>Google Spreadsheet</b> melalui <b>Aplikasi Web Google Apps Script</b> untuk menyimpan dan menampilkan Papan Refleksi siswa secara langsung!
+            </p>
+
+            <div class="mb-4">
+                <label class="block text-sm font-bold text-pop-dark mb-1">URL Web App Google Apps Script:</label>
+                <input type="url" id="gas-url-input" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                       class="w-full px-4 py-2.5 rounded-xl border-2 border-gray-300 text-sm font-mono focus:border-pop-blue focus:outline-none">
+                <div class="flex gap-2 mt-2">
+                    <button onclick="saveGasUrl()" class="btn-bouncy px-4 py-2 rounded-xl bg-pop-green text-pop-dark font-bold text-sm">
+                        <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan & Hubungkan
+                    </button>
+                    <button onclick="resetGasUrl()" class="px-4 py-2 rounded-xl bg-gray-200 text-gray-700 font-bold text-sm">
+                        Mode Demo Lokal
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kode Backend GAS Siap Salin -->
+            <div class="bg-gray-900 text-gray-100 p-4 rounded-2xl text-xs font-mono relative">
+                <div class="flex justify-between items-center mb-2 text-amber-400 font-sans font-bold">
+                    <span>Salin Kode Google Apps Script (Code.gs) ini ke Spreadsheet Anda:</span>
+                    <button onclick="copyGasCode()" class="px-2.5 py-1 bg-white/10 hover:bg-white/20 rounded text-white text-xs">
+                        <i class="fa-solid fa-copy mr-1"></i> Salin Kode
+                    </button>
+                </div>
+                <pre id="gas-code-snippet" class="overflow-x-auto leading-relaxed text-emerald-300">function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = sheet.getDataRange().getValues();
+  var result = [];
+  for (var i = 1; i < data.length; i++) {
+    result.push({
+      waktu: data[i][0],
+      nama: data[i][1],
+      perasaan: data[i][2],
+      pesan: data[i][3]
+    });
+  }
+  return ContentService.createTextOutput(JSON.stringify(result))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["Waktu", "Nama", "Perasaan", "Pesan"]);
+  }
+  var params = JSON.parse(e.postData.contents);
+  sheet.appendRow([new Date(), params.nama, params.perasaan, params.pesan]);
+  return ContentService.createTextOutput(JSON.stringify({status: "success"}))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (Pengganti alert()) -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-10 opacity-0">
+        <div class="bg-pop-dark text-white px-5 py-3.5 rounded-2xl shadow-xl border-2 border-pop-yellow flex items-center gap-3 font-bold text-sm">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-pop-green text-lg"></i>
+            <span id="toast-message">Pesan notifikasi</span>
+        </div>
+    </div>
+
+    <!-- Modal Bioskop Mini (Layar Perbesar Video Simulasi) -->
+    <div id="video-theater-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 rounded-3xl max-w-2xl w-full p-5 sm:p-6 border-4 border-pop-yellow shadow-2xl text-white">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-rose-500 text-white text-xs font-extrabold animate-pulse">● LIVE SCENE</span>
+                    <h3 id="theater-title" class="text-xl font-bold text-pop-yellow">Video Tahap Produksi</h3>
+                </div>
+                <button onclick="closeVideoTheater()" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-white font-bold">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <canvas id="canvas-video-theater" class="w-full h-64 sm:h-72 rounded-2xl bg-sky-100 block border-2 border-slate-700"></canvas>
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 bg-slate-800 p-3.5 rounded-2xl">
+                <p id="theater-narration" class="text-sm font-semibold text-slate-200 flex-1">
+                    Mengamati proses kegiatan ekonomi secara langsung...
+                </p>
+                <button onclick="replayTheaterVideo()" class="btn-bouncy px-4 py-2 rounded-xl bg-pop-yellow text-pop-dark font-bold text-xs flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-rotate-right"></i> Putar Ulang Adegan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 11. FOOTER                                 -->
+    <!-- ========================================== -->
+    <footer class="bg-pop-dark text-white py-5 px-4 mt-10 border-t-4 border-pop-yellow">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT ENGINE (AUDIO, SPA, SIM, QUIZ)  -->
+    <!-- ========================================== -->
+    <script>
+        /* =====================================================================
+           1. WEB AUDIO API SYNTHESIZER (SFX)
+           ===================================================================== */
+        let audioEnabled = true;
+        let audioCtx = null;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // Synthesizer Efek Suara (Click, Correct, Wrong, Chime)
+        function playSFX(type) {
+            if (!audioEnabled) return;
+            try {
+                initAudioContext();
+                if (!audioCtx) return;
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } else if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);       // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.36);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(140, now + 0.25);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.26);
+                    osc.start(now);
+                    osc.stop(now + 0.27);
+                } else if (type === 'chime') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
+                    osc.start(now);
+                    osc.stop(now + 1.25);
+                }
+            } catch (e) {
+                console.warn('Web Audio API fallback:', e);
+            }
+        }
+
+        /* =====================================================================
+           4. SIMULASI INTERAKTIF: PABRIK JUS JERUK, ROTI, SABUN & BUKU TULIS
+           ===================================================================== */
+        let simMode = 'jus'; // 'jus', 'roti', 'sabun', atau 'buku'
+
+        let simDataByMode = {
+            jus: { jeruk: 10, pabrik: 0, toko: 0, koin: 0 },
+            roti: { jeruk: 10, pabrik: 0, toko: 0, koin: 0 },
+            sabun: { jeruk: 10, pabrik: 0, toko: 0, koin: 0 },
+            buku: { jeruk: 10, pabrik: 0, toko: 0, koin: 0 }
+        };
+
+        const simConfig = {
+            jus: {
+                title: "Simulasi Pabrik Jus Jeruk Segar 🍊",
+                desc: "Jadilah manajer ekonomi! Kendalikan mesin <b>produksi</b>, truk <b>distribusi</b>, dan toko <b>konsumsi</b> untuk mendapatkan koin kepuasan pelanggan!",
+                labelBahan: "Bahan Baku (Jeruk)",
+                unitBahan: "Keranjang",
+                unitPabrik: "Botol Jus",
+                unitToko: "Botol di Rak",
+                descProduksi: "Olah 2 keranjang jeruk menjadi 2 botol jus segar di pabrik!",
+                btnBahan: '<i class="fa-solid fa-seedling mr-1"></i> Panen +4 Jeruk',
+                btnProduksi: '<i class="fa-solid fa-gears mr-1"></i> Olah Jadi Jus!',
+                descDistribusi: "Kirim botol jus dari gudang pabrik menuju toko-toko di kota!",
+                descKonsumsi: "Pembeli datang membeli dan meminum jus segar (+10 koin/botol)!",
+                rawEmoji: "🍊",
+                prodEmoji: "🧃",
+                machineColor: "#118AB2",
+                liquidColor: "#F97316",
+                initMsg: 'Klik tombol "Olah Jadi Jus!" pada tahap Produksi untuk memulai simulasi!',
+                panenMsg: "Petani memanen 4 keranjang jeruk segar! Bahan baku siap diolah di pabrik.",
+                prodSuccess: "PROSES PRODUKSI BERHASIL! Sebanyak 2 keranjang jeruk telah diolah menjadi 2 botol jus segar di pabrik.",
+                prodFail: "Bahan baku jeruk habis! Klik tombol 'Panen +4 Jeruk' terlebih dahulu.",
+                distSuccess: "PROSES DISTRIBUSI BERHASIL! Truk distributor mengantar 2 botol jus ke rak toko kota.",
+                distFail: "Stok di gudang pabrik kosong! Lakukan tahap 'Olah Jadi Jus!' terlebih dahulu.",
+                konsSuccess: "PROSES KONSUMSI BERHASIL! Konsumen membeli dan meminum jus segar. Kamu mendapatkan +10 koin!",
+                konsFail: "Rak toko kosong! Kirim jus dari pabrik menggunakan tahap 'Distribusi' terlebih dahulu."
+            },
+            roti: {
+                title: "Simulasi Pabrik Roti Manis Hangat 🍞",
+                desc: "Berperanlah sebagai pengusaha toko roti! Panggang adonan di tahap <b>produksi</b>, antar ke toko roti di tahap <b>distribusi</b>, dan layani pembeli di tahap <b>konsumsi</b>!",
+                labelBahan: "Bahan Baku (Tepung)",
+                unitBahan: "Karung Tepung",
+                unitPabrik: "Roti Matang",
+                unitToko: "Roti di Etalase",
+                descProduksi: "Panggang 2 karung tepung di oven menjadi 2 roti manis hangat!",
+                btnBahan: '<i class="fa-solid fa-wheat-awn mr-1"></i> Beli +4 Tepung',
+                btnProduksi: '<i class="fa-solid fa-fire-burner mr-1"></i> Panggang Roti!',
+                descDistribusi: "Antar roti hangat dari pabrik menuju etalase toko roti!",
+                descKonsumsi: "Pembeli datang menikmati roti manis hangat (+10 koin/roti)!",
+                rawEmoji: "🌾",
+                prodEmoji: "🍞",
+                machineColor: "#D97706",
+                liquidColor: "#F59E0B",
+                initMsg: 'Klik tombol "Panggang Roti!" pada tahap Produksi untuk memulai simulasi pabrik roti!',
+                panenMsg: "Pemasok mengirim 4 karung tepung terigu! Adonan siap dipanggang di pabrik roti.",
+                prodSuccess: "PROSES PRODUKSI BERHASIL! Sebanyak 2 karung tepung telah dipanggang menjadi 2 roti manis hangat.",
+                prodFail: "Stok tepung habis! Klik tombol 'Beli +4 Tepung' terlebih dahulu.",
+                distSuccess: "PROSES DISTRIBUSI BERHASIL! Mobil boks mengantar 2 roti hangat ke etalase toko roti.",
+                distFail: "Stok roti di pabrik kosong! Panggang roti terlebih dahulu di tahap 'Produksi'.",
+                konsSuccess: "PROSES KONSUMSI BERHASIL! Pembeli menikmati roti manis hangat. Kamu mendapatkan +10 koin!",
+                konsFail: "Etalase toko roti kosong! Kirim roti dari pabrik menggunakan tahap 'Distribusi' terlebih dahulu."
+            },
+            sabun: {
+                title: "Simulasi Pabrik Sabun Cuci Tangan 🧼",
+                desc: "Jadilah pengusaha produk kebersihan! Racik bahan alami di tahap <b>produksi</b>, salurkan ke pasar swalayan di tahap <b>distribusi</b>, dan layani warga di tahap <b>konsumsi</b>!",
+                labelBahan: "Bahan Baku (Ekstrak Lidah Buaya)",
+                unitBahan: "Jeriken Bahan",
+                unitPabrik: "Botol Sabun",
+                unitToko: "Botol di Toko",
+                descProduksi: "Racik 2 jeriken bahan alami menjadi 2 botol sabun cuci tangan higienis!",
+                btnBahan: '<i class="fa-solid fa-flask mr-1"></i> Pasok +4 Bahan',
+                btnProduksi: '<i class="fa-solid fa-pump-soap mr-1"></i> Buat Sabun!',
+                descDistribusi: "Kirim botol sabun dari pabrik menuju pasar swalayan dan apotek!",
+                descKonsumsi: "Warga membeli sabun untuk mencuci tangan bersih (+10 koin/botol)!",
+                rawEmoji: "🌿",
+                prodEmoji: "🧼",
+                machineColor: "#06D6A0",
+                liquidColor: "#38BDF8",
+                initMsg: 'Klik tombol "Buat Sabun!" pada tahap Produksi untuk memulai simulasi pabrik sabun!',
+                panenMsg: "Pemasok mengirimkan 4 jeriken minyak nabati dan ekstrak lidah buaya! Bahan siap diracik di pabrik.",
+                prodSuccess: "PROSES PRODUKSI BERHASIL! Sebanyak 2 jeriken bahan telah diolah menjadi 2 botol sabun cuci tangan.",
+                prodFail: "Bahan baku sabun habis! Klik tombol 'Pasok +4 Bahan' terlebih dahulu.",
+                distSuccess: "PROSES DISTRIBUSI BERHASIL! Truk ekspedisi mengantar 2 botol sabun ke pasar swalayan.",
+                distFail: "Stok sabun di pabrik kosong! Buat sabun terlebih dahulu di tahap 'Produksi'.",
+                konsSuccess: "PROSES KONSUMSI BERHASIL! Pembeli menggunakan sabun untuk menjaga kebersihan tangan. Kamu mendapatkan +10 koin!",
+                konsFail: "Rak toko kosong! Kirim sabun dari pabrik menggunakan tahap 'Distribusi' terlebih dahulu."
+            },
+            buku: {
+                title: "Simulasi Pabrik Buku Tulis Sekolah 📓",
+                desc: "Berperanlah sebagai pengusaha percetakan! Cetak kertas menjadi buku di tahap <b>produksi</b>, kirim ke toko buku di tahap <b>distribusi</b>, dan layani pelajar di tahap <b>konsumsi</b>!",
+                labelBahan: "Bahan Baku (Gulungan Kertas)",
+                unitBahan: "Gulungan Kertas",
+                unitPabrik: "Buku Tulis Jadi",
+                unitToko: "Buku di Toko Buku",
+                descProduksi: "Potong dan jilid 2 gulungan kertas menjadi 2 buku tulis bergaris!",
+                btnBahan: '<i class="fa-solid fa-scroll mr-1"></i> Kirim +4 Kertas',
+                btnProduksi: '<i class="fa-solid fa-print mr-1"></i> Cetak Buku!',
+                descDistribusi: "Antar buku tulis dari pabrik percetakan menuju toko buku dan koperasi sekolah!",
+                descKonsumsi: "Siswa membeli buku tulis untuk mencatat pelajaran sekolah (+10 koin/buku)!",
+                rawEmoji: "📜",
+                prodEmoji: "📓",
+                machineColor: "#EF476F",
+                liquidColor: "#118AB2",
+                initMsg: 'Klik tombol "Cetak Buku!" pada tahap Produksi untuk memulai simulasi pabrik buku tulis!',
+                panenMsg: "Pabrik kertas mengirimkan 4 gulungan kertas putih! Bahan siap dicetak menjadi buku tulis.",
+                prodSuccess: "PROSES PRODUKSI BERHASIL! Sebanyak 2 gulungan kertas telah dicetak dan dijilid menjadi 2 buku tulis.",
+                prodFail: "Stok gulungan kertas habis! Klik tombol 'Kirim +4 Kertas' terlebih dahulu.",
+                distSuccess: "PROSES DISTRIBUSI BERHASIL! Mobil ekspedisi mengantar 2 buku tulis ke toko buku sekolah.",
+                distFail: "Stok buku di gudang pabrik kosong! Cetak buku terlebih dahulu di tahap 'Produksi'.",
+                konsSuccess: "PROSES KONSUMSI BERHASIL! Siswa membeli dan memakai buku tulis untuk belajar. Kamu mendapatkan +10 koin!",
+                konsFail: "Rak toko buku kosong! Kirim buku dari pabrik menggunakan tahap 'Distribusi' terlebih dahulu."
+            }
+        };
+
+        // Engine Video Animasi Berbasis Canvas untuk Produksi, Distribusi, dan Konsumsi
+        const videoStageState = {
+            produksi: { playing: false, progress: 0, particles: [] },
+            distribusi: { playing: false, progress: 0, particles: [] },
+            konsumsi: { playing: false, progress: 0, particles: [] },
+            theaterStage: null
+        };
+
+        function switchSimMode(mode) {
+            playSFX('click');
+            simMode = mode;
+            const cfg = simConfig[mode];
+
+            const btnJus = document.getElementById('btn-sim-mode-jus');
+            const btnRoti = document.getElementById('btn-sim-mode-roti');
+            const btnSabun = document.getElementById('btn-sim-mode-sabun');
+            const btnBuku = document.getElementById('btn-sim-mode-buku');
+
+            const inactiveClass = 'btn-bouncy px-6 py-3 rounded-2xl bg-gray-100 text-gray-600 border-3 border-gray-300 font-display font-bold text-base flex items-center gap-2';
+            btnJus.className = inactiveClass;
+            btnRoti.className = inactiveClass;
+            btnSabun.className = inactiveClass;
+            btnBuku.className = inactiveClass;
+
+            if (mode === 'jus') {
+                btnJus.className = 'btn-bouncy px-6 py-3 rounded-2xl bg-pop-orange text-white border-3 border-pop-dark font-display font-bold text-base shadow-bouncy flex items-center gap-2';
+            } else if (mode === 'roti') {
+                btnRoti.className = 'btn-bouncy px-6 py-3 rounded-2xl bg-amber-500 text-pop-dark border-3 border-pop-dark font-display font-bold text-base shadow-bouncy flex items-center gap-2';
+            } else if (mode === 'sabun') {
+                btnSabun.className = 'btn-bouncy px-6 py-3 rounded-2xl bg-pop-green text-pop-dark border-3 border-pop-dark font-display font-bold text-base shadow-bouncy-success flex items-center gap-2';
+            } else if (mode === 'buku') {
+                btnBuku.className = 'btn-bouncy px-6 py-3 rounded-2xl bg-pop-blue text-white border-3 border-pop-dark font-display font-bold text-base shadow-bouncy-primary flex items-center gap-2';
+            }
+
+            document.getElementById('sim-main-title').textContent = cfg.title;
+            document.getElementById('sim-main-desc').innerHTML = cfg.desc;
+            document.getElementById('sim-label-bahan').textContent = cfg.labelBahan;
+            document.getElementById('sim-unit-bahan').textContent = cfg.unitBahan;
+            document.getElementById('sim-unit-pabrik').textContent = cfg.unitPabrik;
+            document.getElementById('sim-unit-toko').textContent = cfg.unitToko;
+            document.getElementById('sim-desc-produksi').textContent = cfg.descProduksi;
+            document.getElementById('btn-sim-bahan').innerHTML = cfg.btnBahan;
+            document.getElementById('btn-sim-produksi').innerHTML = cfg.btnProduksi;
+            document.getElementById('sim-desc-distribusi').textContent = cfg.descDistribusi;
+            document.getElementById('sim-desc-konsumsi').textContent = cfg.descKonsumsi;
+
+            // Reset status video ke idle dengan pratinjau produk baru
+            videoStageState.produksi.playing = false;
+            videoStageState.produksi.progress = 0;
+            videoStageState.distribusi.playing = false;
+            videoStageState.distribusi.progress = 0;
+            videoStageState.konsumsi.playing = false;
+            videoStageState.konsumsi.progress = 0;
+
+            document.getElementById('badge-anim-produksi').textContent = 'SIAP';
+            document.getElementById('badge-anim-produksi').className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-700 text-slate-200';
+            document.getElementById('caption-video-produksi').textContent = 'Klik tombol di bawah untuk mulai';
+
+            document.getElementById('badge-anim-distribusi').textContent = 'STANDBY';
+            document.getElementById('badge-anim-distribusi').className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-700 text-slate-200';
+            document.getElementById('caption-video-distribusi').textContent = 'Armada truk siap mengirim';
+
+            document.getElementById('badge-anim-konsumsi').textContent = 'MENUNGGU';
+            document.getElementById('badge-anim-konsumsi').className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-700 text-slate-200';
+            document.getElementById('caption-video-konsumsi').textContent = 'Pembeli menunggu di toko';
+
+            updateSimUI(cfg.initMsg, true);
+        }
+
+        function updateSimUI(feedbackText, isSuccess = true) {
+            const state = simDataByMode[simMode];
+            document.getElementById('sim-jeruk').textContent = state.jeruk;
+            document.getElementById('sim-pabrik').textContent = state.pabrik;
+            document.getElementById('sim-toko').textContent = state.toko;
+            document.getElementById('sim-koin').textContent = state.koin;
+
+            const fb = document.getElementById('sim-feedback');
+            fb.innerHTML = `<i class="fa-solid ${isSuccess ? 'fa-circle-check text-pop-green' : 'fa-triangle-exclamation text-pop-yellow'} text-xl"></i><span>${feedbackText}</span>`;
+        }
+
+        function simPanenJeruk() {
+            playSFX('click');
+            const state = simDataByMode[simMode];
+            state.jeruk += 4;
+            updateSimUI(simConfig[simMode].panenMsg, true);
+        }
+
+        // Efek suara mesin/kendaraan/kasir sintetis untuk video interaktif
+        function playVideoSceneSound(stage) {
+            if (!audioEnabled) return;
+            try {
+                initAudioContext();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (stage === 'produksi') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(140, now);
+                    osc.frequency.linearRampToValueAtTime(280, now + 0.35);
+                    osc.frequency.linearRampToValueAtTime(180, now + 0.7);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+                    osc.start(now);
+                    osc.stop(now + 0.76);
+                } else if (stage === 'distribusi') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(320, now);
+                    osc.frequency.setValueAtTime(420, now + 0.15);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                    osc.start(now);
+                    osc.stop(now + 0.46);
+                } else if (stage === 'konsumsi') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(880, now);
+                    osc.frequency.setValueAtTime(1174.66, now + 0.12);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.41);
+                }
+            } catch (e) {
+                console.warn(e);
+            }
+        }
+
+        function spawnVideoParticles(stage, count = 14) {
+            const list = [];
+            for (let i = 0; i < count; i++) {
+                list.push({
+                    x: 0.3 + Math.random() * 0.4,
+                    y: 0.25 + Math.random() * 0.45,
+                    vx: (Math.random() - 0.5) * 0.015,
+                    vy: -0.005 - Math.random() * 0.015,
+                    size: 3 + Math.random() * 5,
+                    alpha: 1,
+                    color: ['#FFD166', '#06D6A0', '#EF476F', '#38BDF8', '#FFFFFF'][i % 5]
+                });
+            }
+            videoStageState[stage].particles = list;
+        }
+
+        function triggerStageAnimation(stage) {
+            videoStageState[stage].playing = true;
+            videoStageState[stage].progress = 0;
+            spawnVideoParticles(stage, 16);
+            playVideoSceneSound(stage);
+
+            if (stage === 'produksi') {
+                const badge = document.getElementById('badge-anim-produksi');
+                const cap = document.getElementById('caption-video-produksi');
+                badge.textContent = 'MEMPRODUKSI...';
+                badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-pop-blue text-white animate-pulse';
+                cap.textContent = '1/3: Memasukkan bahan baku ke mesin...';
+            } else if (stage === 'distribusi') {
+                const badge = document.getElementById('badge-anim-distribusi');
+                const cap = document.getElementById('caption-video-distribusi');
+                badge.textContent = 'MENGANTAR...';
+                badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-pop-orange text-white animate-pulse';
+                cap.textContent = '1/3: Memuat produk ke truk ekspedisi...';
+            } else if (stage === 'konsumsi') {
+                const badge = document.getElementById('badge-anim-konsumsi');
+                const cap = document.getElementById('caption-video-konsumsi');
+                badge.textContent = 'MELAYANI...';
+                badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-pop-pink text-white animate-pulse';
+                cap.textContent = '1/3: Pembeli memilih produk di rak...';
+            }
+        }
+
+        function replayStageVideo(stage) {
+            playSFX('click');
+            triggerStageAnimation(stage);
+        }
+
+        function openVideoTheater(stage) {
+            playSFX('click');
+            videoStageState.theaterStage = stage;
+            const cfg = simConfig[simMode];
+            const titles = {
+                produksi: `Video Interaktif: Tahap Produksi (${cfg.unitPabrik})`,
+                distribusi: `Video Interaktif: Tahap Distribusi ke Toko`,
+                konsumsi: `Video Interaktif: Tahap Konsumsi Pelanggan`
+            };
+            const narrations = {
+                produksi: `Bahan baku (${cfg.rawEmoji}) masuk melalui ban berjalan menuju mesin pengolah pabrik hingga berubah menjadi produk jadi (${cfg.prodEmoji}) siap kemas!`,
+                distribusi: `Produk dari gudang pabrik dimuat ke truk pengantar, melaju melewati jalan raya kota, dan tiba dengan aman di rak toko!`,
+                konsumsi: `Pembeli datang ke toko, membayar dengan koin emas, dan langsung menikmati manfaat produk (${cfg.prodEmoji}) dengan gembira!`
+            };
+            document.getElementById('theater-title').textContent = titles[stage];
+            document.getElementById('theater-narration').textContent = narrations[stage];
+            document.getElementById('video-theater-modal').classList.remove('hidden');
+            triggerStageAnimation(stage);
+        }
+
+        function closeVideoTheater() {
+            playSFX('click');
+            videoStageState.theaterStage = null;
+            document.getElementById('video-theater-modal').classList.add('hidden');
+        }
+
+        function replayTheaterVideo() {
+            if (videoStageState.theaterStage) {
+                playSFX('click');
+                triggerStageAnimation(videoStageState.theaterStage);
+            }
+        }
+
+        // Fungsi menggambar frame video animasi pada Canvas
+        function renderVideoSceneOnCanvas(canvas, stage, timeMs) {
+            if (!canvas) return;
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+
+            if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
+                canvas.width = Math.floor(rect.width * dpr);
+                canvas.height = Math.floor(rect.height * dpr);
+            }
+
+            const ctx = canvas.getContext('2d');
+            ctx.save();
+            ctx.scale(dpr, dpr);
+            const w = rect.width;
+            const h = rect.height;
+            const cfg = simConfig[simMode];
+            const st = videoStageState[stage];
+            const p = st.progress; // 0.0 -> 1.0
+
+            ctx.clearRect(0, 0, w, h);
+
+            if (stage === 'produksi') {
+                // Suasana Dapur Produksi / UMKM Lokal yang Nyata & Hangat
+                const wallGrad = ctx.createLinearGradient(0, 0, 0, h);
+                wallGrad.addColorStop(0, '#FFFBEB');
+                wallGrad.addColorStop(1, '#FEF3C7');
+                ctx.fillStyle = wallGrad;
+                ctx.fillRect(0, 0, w, h);
+
+                // Ubin Dinding Dapur Bersih
+                ctx.strokeStyle = 'rgba(217, 119, 6, 0.14)';
+                ctx.lineWidth = 1;
+                for (let tx = 0; tx < w; tx += 22) {
+                    ctx.beginPath(); ctx.moveTo(tx, 0); ctx.lineTo(tx, h * 0.72); ctx.stroke();
+                }
+                for (let ty = 0; ty < h * 0.72; ty += 18) {
+                    ctx.beginPath(); ctx.moveTo(0, ty); ctx.lineTo(w, ty); ctx.stroke();
+                }
+
+                // Jendela Terbuka Melihat Pepohonan Luar
+                ctx.fillStyle = '#BAE6FD';
+                ctx.fillRect(14, 12, 48, 30);
+                ctx.fillStyle = '#4ADE80';
+                ctx.beginPath(); ctx.arc(28, 36, 10, 0, Math.PI * 2); ctx.arc(46, 38, 12, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = '#78350F';
+                ctx.lineWidth = 2.5;
+                ctx.strokeRect(14, 12, 48, 30);
+                ctx.beginPath(); ctx.moveTo(38, 12); ctx.lineTo(38, 42); ctx.stroke();
+
+                // Papan Nama Tempat Usaha Sehari-hari
+                const shopSign = {
+                    jus: 'UMKM JUS SEGAR',
+                    roti: 'TOKO ROTI IBU',
+                    sabun: 'KARYA SABUN BERSIH',
+                    buku: 'PERCETAKAN BUKU'
+                }[simMode];
+                ctx.fillStyle = '#073B4C';
+                ctx.beginPath(); ctx.roundRect(w - 118, 10, 106, 20, 6); ctx.fill();
+                ctx.fillStyle = '#FFD166';
+                ctx.font = 'bold 9px Nunito, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(shopSign, w - 65, 23);
+
+                // Karakter Pengrajin / Koki Sehari-hari (Bapak/Ibu Produsen)
+                const workerX = w * 0.28;
+                const tableY = h * 0.72;
+                const workerNod = st.playing ? Math.sin(timeMs * 0.012) * 2.5 : 0;
+
+                // Badan & Celemek Kerja
+                ctx.fillStyle = '#118AB2';
+                ctx.beginPath(); ctx.arc(workerX, tableY - 2, 18, Math.PI, 0); ctx.fill();
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(workerX - 9, tableY - 16, 18, 14);
+                // Kepala & Topi Kerja/Koki
+                ctx.fillStyle = '#FDE68A';
+                ctx.beginPath(); ctx.arc(workerX, tableY - 27 + workerNod, 13, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = '#073B4C'; ctx.lineWidth = 1.8; ctx.stroke();
+                ctx.fillStyle = '#FFFFFF';
+                ctx.beginPath(); ctx.roundRect(workerX - 11, tableY - 43 + workerNod, 22, 10, 5); ctx.fill(); ctx.stroke();
+                // Mata & Senyum Ramah
+                ctx.fillStyle = '#073B4C';
+                ctx.beginPath(); ctx.arc(workerX - 4, tableY - 28 + workerNod, 1.8, 0, Math.PI * 2);
+                ctx.arc(workerX + 4, tableY - 28 + workerNod, 1.8, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(workerX, tableY - 24 + workerNod, 4.5, 0, Math.PI); ctx.stroke();
+
+                // Meja Kerja / Ban Berjalan Dapur
+                ctx.fillStyle = '#92400E';
+                ctx.beginPath(); ctx.roundRect(10, tableY, w - 20, 14, 6); ctx.fill();
+                ctx.fillStyle = '#78350F';
+                ctx.fillRect(20, tableY + 14, 10, h - tableY - 14);
+                ctx.fillRect(w - 30, tableY + 14, 10, h - tableY - 14);
+
+                // Bahan Baku di Keranjang Kiri bergerak ke Alat Pengolah (p: 0 -> 0.45)
+                const rawX = st.playing ? Math.min(w * 0.50, w * 0.14 + (p / 0.45) * (w * 0.36)) : w * 0.14;
+                const rawAlpha = (st.playing && p > 0.48) ? Math.max(0, 1 - (p - 0.48) * 8) : 1;
+                if (rawAlpha > 0) {
+                    ctx.globalAlpha = rawAlpha;
+                    ctx.font = `${Math.floor(h * 0.22)}px sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.fillText(cfg.rawEmoji, rawX, tableY - 4);
+                    ctx.globalAlpha = 1;
+                }
+
+                // Alat / Mesin Pengolah Sehari-hari di Tengah Meja
+                const machW = w * 0.24;
+                const machH = h * 0.40;
+                const machX = w * 0.42;
+                const machY = tableY - machH;
+                const shake = (st.playing && p > 0.3 && p < 0.75) ? Math.sin(timeMs * 0.05) * 2.2 : 0;
+
+                ctx.fillStyle = cfg.machineColor;
+                ctx.strokeStyle = '#073B4C';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath(); ctx.roundRect(machX, machY + shake, machW, machH, 10); ctx.fill(); ctx.stroke();
+
+                // Jendela kaca alat memperlihatkan proses pengolahan
+                ctx.fillStyle = '#FFFDF7';
+                ctx.beginPath(); ctx.roundRect(machX + 7, machY + 8 + shake, machW - 14, machH * 0.52, 6); ctx.fill();
+                ctx.save();
+                ctx.translate(machX + machW / 2, machY + 8 + machH * 0.26 + shake);
+                ctx.rotate(st.playing ? timeMs * 0.01 : 0);
+                ctx.fillStyle = cfg.liquidColor;
+                ctx.beginPath(); ctx.arc(0, 0, Math.min(machW, machH) * 0.18, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+
+                // Produk Jadi Siap Kemas di Kanan Meja (p: 0.5 -> 1.0)
+                const prodProgress = st.playing ? Math.max(0, (p - 0.5) / 0.5) : 1;
+                if (prodProgress > 0) {
+                    const prodX = w * 0.68 + prodProgress * (w * 0.18);
+                    const bounce = st.playing ? Math.abs(Math.sin(prodProgress * Math.PI * 3)) * 5 : 0;
+                    ctx.font = `${Math.floor(h * 0.24)}px sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.fillText(cfg.prodEmoji, prodX, tableY - 4 - bounce);
+                }
+
+            } else if (stage === 'distribusi') {
+                // Suasana Jalan Raya Lingkungan Sehari-hari di Indonesia
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.72);
+                skyGrad.addColorStop(0, '#7DD3FC');
+                skyGrad.addColorStop(1, '#E0F2FE');
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, w, h);
+
+                // Matahari Cerah & Awan
+                ctx.fillStyle = '#FDE047';
+                ctx.beginPath(); ctx.arc(w * 0.5, 22, 12, 0, Math.PI * 2); ctx.fill();
+
+                const cloudX = ((timeMs * 0.015) % (w + 60)) - 30;
+                ctx.fillStyle = 'rgba(255,255,255,0.9)';
+                ctx.beginPath();
+                ctx.arc(cloudX, 20, 9, 0, Math.PI * 2);
+                ctx.arc(cloudX + 11, 18, 12, 0, Math.PI * 2);
+                ctx.arc(cloudX + 22, 20, 9, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Pepohonan Hijau & Rumah Warga di Latar Belakang
+                const roadY = h * 0.72;
+                ctx.fillStyle = '#86EFAC';
+                ctx.fillRect(0, roadY - 12, w, 12);
+
+                [w * 0.26, w * 0.52, w * 0.74].forEach(tx => {
+                    ctx.fillStyle = '#78350F';
+                    ctx.fillRect(tx - 3, roadY - 24, 6, 14);
+                    ctx.fillStyle = '#22C55E';
+                    ctx.beginPath(); ctx.arc(tx, roadY - 28, 12, 0, Math.PI * 2); ctx.fill();
+                });
+
+                // Tempat Asal (Kiri) & Warung/Toko Dekat Sekolah/Rumah (Kanan)
+                ctx.font = `${Math.floor(h * 0.22)}px sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.fillText('🏭', 26, roadY - 6);
+                ctx.fillText('🏪', w - 26, roadY - 6);
+
+                ctx.fillStyle = '#073B4C';
+                ctx.font = 'bold 8px Nunito, sans-serif';
+                ctx.fillText('Pabrik', 26, roadY - 34);
+                ctx.fillText('Warung/Toko', w - 30, roadY - 34);
+
+                // Jalan Raya Aspal + Trotoar
+                ctx.fillStyle = '#334155';
+                ctx.fillRect(0, roadY, w, h - roadY);
+                ctx.strokeStyle = '#F8FAFC';
+                ctx.lineWidth = 2.5;
+                ctx.setLineDash([12, 10]);
+                ctx.beginPath();
+                ctx.moveTo(0, roadY + (h - roadY) / 2);
+                ctx.lineTo(w, roadY + (h - roadY) / 2);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Mobil Boks / Kurir Pengantar Barang
+                const truckX = st.playing ? (38 + p * (w - 118)) : (w * 0.36);
+                const engineVibe = st.playing ? Math.sin(timeMs * 0.06) * 1.5 : 0;
+                const truckY = roadY - 34 + engineVibe;
+
+                // Boks kargo
+                ctx.fillStyle = '#F78C6B';
+                ctx.strokeStyle = '#073B4C';
+                ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.roundRect(truckX, truckY, 52, 28, 5); ctx.fill(); ctx.stroke();
+
+                // Ikon muatan
+                ctx.font = '15px sans-serif';
+                ctx.fillText(cfg.prodEmoji, truckX + 26, truckY + 20);
+
+                // Kabin Sopir + Kaca Jendela
+                ctx.fillStyle = '#FFD166';
+                ctx.beginPath(); ctx.roundRect(truckX + 52, truckY + 7, 21, 21, 4); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#E0F2FE';
+                ctx.fillRect(truckX + 58, truckY + 10, 11, 9);
+
+                // Roda berputar
+                [truckX + 14, truckX + 59].forEach(wx => {
+                    ctx.fillStyle = '#073B4C';
+                    ctx.beginPath(); ctx.arc(wx, roadY - 3, 7, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#CBD5E1';
+                    ctx.beginPath(); ctx.arc(wx, roadY - 3, 3, 0, Math.PI * 2); ctx.fill();
+                });
+
+            } else if (stage === 'konsumsi') {
+                // Suasana Kantin Sekolah / Rumah Sehari-hari Anak Kelas 4 SD
+                const roomGrad = ctx.createLinearGradient(0, 0, 0, h);
+                roomGrad.addColorStop(0, '#ECFDF5');
+                roomGrad.addColorStop(1, '#D1FAE5');
+                ctx.fillStyle = roomGrad;
+                ctx.fillRect(0, 0, w, h);
+
+                // Papan Nama Suasana Sehari-hari
+                const placeLabel = {
+                    jus: 'KANTIN SEHAT SEKOLAH',
+                    roti: 'MEJA SARAPAN PAGI',
+                    sabun: 'WASTAFEL CUCI TANGAN',
+                    buku: 'MEJA BELAJAR SISWA'
+                }[simMode];
+                ctx.fillStyle = '#065F46';
+                ctx.beginPath(); ctx.roundRect(w / 2 - 68, 8, 136, 19, 6); ctx.fill();
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 9px Nunito, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(placeLabel, w / 2, 20);
+
+                // Meja Kantin / Meja Belajar
+                const tableY = h * 0.72;
+                ctx.fillStyle = '#F59E0B';
+                ctx.strokeStyle = '#073B4C';
+                ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.roundRect(16, tableY, w - 32, 13, 5); ctx.fill(); ctx.stroke();
+
+                // Karakter Siswa SD Berseragam Merah Putih!
+                const jumpY = (st.playing && p > 0.45) ? Math.abs(Math.sin((p - 0.45) * Math.PI * 4)) * 8 : 0;
+                const kidX = w * 0.32;
+                const kidY = tableY - 26 - jumpY;
+
+                // Seragam Putih & Dasi Merah SD
+                ctx.fillStyle = '#FFFFFF';
+                ctx.beginPath(); ctx.arc(kidX, tableY - 2, 18, Math.PI, 0); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#EF4444';
+                ctx.beginPath(); ctx.moveTo(kidX, tableY - 14); ctx.lineTo(kidX - 4, tableY - 4); ctx.lineTo(kidX + 4, tableY - 4); ctx.closePath(); ctx.fill();
+
+                // Kepala Siswa Ceria
+                ctx.fillStyle = '#FDE68A';
+                ctx.beginPath(); ctx.arc(kidX, kidY, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                // Rambut
+                ctx.fillStyle = '#1E293B';
+                ctx.beginPath(); ctx.arc(kidX, kidY - 4, 14, Math.PI, 0); ctx.fill();
+                // Mata & Senyum Lebar
+                ctx.fillStyle = '#073B4C';
+                ctx.beginPath(); ctx.arc(kidX - 5, kidY - 1, 1.8, 0, Math.PI * 2);
+                ctx.arc(kidX + 5, kidY - 1, 1.8, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(kidX, kidY + 3, 5, 0, Math.PI); ctx.stroke();
+
+                // Penjaga Kantin / Ibu di Sisi Kanan
+                const sellerX = w * 0.76;
+                ctx.fillStyle = '#EC4899';
+                ctx.beginPath(); ctx.arc(sellerX, tableY - 2, 16, Math.PI, 0); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#FDE68A';
+                ctx.beginPath(); ctx.arc(sellerX, tableY - 24, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+                // Produk berpindah dari Penjaga ke Siswa SD (p: 0 -> 0.5)
+                const itemX = st.playing ? Math.max(kidX + 26, w * 0.64 - (p / 0.5) * (w * 0.24)) : w * 0.56;
+                ctx.font = `${Math.floor(h * 0.23)}px sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.fillText(cfg.prodEmoji, itemX, tableY - 5 - jumpY * 0.4);
+
+                // Koin Emas terbang naik saat transaksi selesai (p > 0.5)
+                if (st.playing && p > 0.5) {
+                    const coinProg = (p - 0.5) / 0.5;
+                    const coinY = tableY - 24 - coinProg * 26;
+                    ctx.font = 'bold 13px Fredoka, sans-serif';
+                    ctx.fillStyle = '#047857';
+                    ctx.fillText('🪙 +10 Koin!', w * 0.54, coinY);
+                }
+            }
+
+            // Gambar partikel selebrasi
+            if (st.particles.length > 0) {
+                st.particles.forEach(pt => {
+                    pt.x += pt.vx;
+                    pt.y += pt.vy;
+                    pt.alpha -= 0.015;
+                    if (pt.alpha > 0) {
+                        ctx.globalAlpha = pt.alpha;
+                        ctx.fillStyle = pt.color;
+                        ctx.beginPath();
+                        ctx.arc(pt.x * w, pt.y * h, pt.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+                ctx.globalAlpha = 1;
+                st.particles = st.particles.filter(pt => pt.alpha > 0);
+            }
+
+            // Progress bar mini di bagian paling bawah layar video
+            if (st.playing) {
+                ctx.fillStyle = 'rgba(7, 59, 76, 0.25)';
+                ctx.fillRect(0, h - 4, w, 4);
+                ctx.fillStyle = '#06D6A0';
+                ctx.fillRect(0, h - 4, w * p, 4);
+            }
+
+            ctx.restore();
+        }
+
+        // Loop Animasi Utama Video Simulasi
+        let lastVideoFrameTime = performance.now();
+        function runSimulationVideoLoop(now) {
+            const dt = (now - lastVideoFrameTime) / 1000;
+            lastVideoFrameTime = now;
+
+            ['produksi', 'distribusi', 'konsumsi'].forEach(stage => {
+                const st = videoStageState[stage];
+                if (st.playing) {
+                    st.progress += dt / 2.2; // Durasi adegan video 2.2 detik yang halus
+                    const cap = document.getElementById('caption-video-' + stage);
+                    const badge = document.getElementById('badge-anim-' + stage);
+
+                    if (stage === 'produksi') {
+                        if (st.progress < 0.45) cap.textContent = '1/3: Bahan baku masuk ke mesin...';
+                        else if (st.progress < 0.75) cap.textContent = '2/3: Mesin mengolah menjadi produk...';
+                        else cap.textContent = '3/3: Produk jadi siap dikemas!';
+                    } else if (stage === 'distribusi') {
+                        if (st.progress < 0.4) cap.textContent = '1/3: Berangkat dari gudang pabrik...';
+                        else if (st.progress < 0.8) cap.textContent = '2/3: Truk melaju mengantar barang...';
+                        else cap.textContent = '3/3: Tiba di rak toko tujuan!';
+                    } else if (stage === 'konsumsi') {
+                        if (st.progress < 0.45) cap.textContent = '1/3: Pembeli mengambil produk...';
+                        else if (st.progress < 0.8) cap.textContent = '2/3: Membayar & menikmati produk...';
+                        else cap.textContent = '3/3: Pelanggan puas (+10 Koin)!';
+                    }
+
+                    if (st.progress >= 1) {
+                        st.progress = 1;
+                        st.playing = false;
+                        if (stage === 'produksi') {
+                            badge.textContent = 'SELESAI ✓';
+                            badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-pop-green text-pop-dark';
+                        } else if (stage === 'distribusi') {
+                            badge.textContent = 'TERKIRIM ✓';
+                            badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-pop-green text-pop-dark';
+                        } else if (stage === 'konsumsi') {
+                            badge.textContent = 'PUAS +10 KOIN';
+                            badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-pop-yellow text-pop-dark';
+                        }
+                    }
+                }
+
+                const canvas = document.getElementById('canvas-video-' + stage);
+                renderVideoSceneOnCanvas(canvas, stage, now);
+            });
+
+            // Jika modal teater terbuka, render juga pada layar besar
+            if (videoStageState.theaterStage) {
+                const theaterCanvas = document.getElementById('canvas-video-theater');
+                renderVideoSceneOnCanvas(theaterCanvas, videoStageState.theaterStage, now);
+            }
+
+            requestAnimationFrame(runSimulationVideoLoop);
+        }
+
+        function simProduksi() {
+            const state = simDataByMode[simMode];
+            const cfg = simConfig[simMode];
+            if (state.jeruk >= 2) {
+                playSFX('correct');
+                state.jeruk -= 2;
+                state.pabrik += 2;
+                triggerStageAnimation('produksi');
+                updateSimUI(cfg.prodSuccess, true);
+            } else {
+                playSFX('wrong');
+                updateSimUI(cfg.prodFail, false);
+            }
+        }
+
+        function simDistribusi() {
+            const state = simDataByMode[simMode];
+            const cfg = simConfig[simMode];
+            if (state.pabrik >= 2) {
+                playSFX('correct');
+                state.pabrik -= 2;
+                state.toko += 2;
+                triggerStageAnimation('distribusi');
+                updateSimUI(cfg.distSuccess, true);
+            } else {
+                playSFX('wrong');
+                updateSimUI(cfg.distFail, false);
+            }
+        }
+
+        function simKonsumsi() {
+            const state = simDataByMode[simMode];
+            const cfg = simConfig[simMode];
+            if (state.toko >= 1) {
+                playSFX('correct');
+                state.toko -= 1;
+                state.koin += 10;
+                triggerStageAnimation('konsumsi');
+                updateSimUI(cfg.konsSuccess, true);
+                if (state.koin === 50) {
+                    confetti({ particleCount: 60, spread: 60, origin: { y: 0.7 } });
+                    showToast("Hebat! Kamu berhasil mengumpulkan 50 Koin Ekonomi!", "success");
+                }
+            } else {
+                playSFX('wrong');
+                updateSimUI(cfg.konsFail, false);
+            }
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            const icon = document.getElementById('audio-icon');
+            const text = document.getElementById('audio-text');
+            const btn = document.getElementById('btn-audio-toggle');
+
+            if (audioEnabled) {
+                playSFX('click');
+                icon.className = 'fa-solid fa-volume-high';
+                text.textContent = 'Audio ON';
+                btn.classList.remove('bg-gray-200', 'text-gray-600');
+                btn.classList.add('bg-pop-yellow', 'text-pop-dark');
+                showToast('Efek suara dinyalakan!', 'success');
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark';
+                text.textContent = 'Audio OFF';
+                btn.classList.remove('bg-pop-yellow', 'text-pop-dark');
+                btn.classList.add('bg-gray-200', 'text-gray-600');
+                showToast('Efek suara dimatikan.', 'info');
+            }
+        }
+
+        function playMindfulnessChime() {
+            playSFX('chime');
+            showToast('Tarik napas perlahan... Fokus pada pembelajaran hari ini ✨', 'success');
+        }
+
+        /* =====================================================================
+           2. NAVIGASI SINGLE PAGE APPLICATION (SPA) & TOAST
+           ===================================================================== */
+        function navigateTo(sectionId) {
+            playSFX('click');
+            // Sembunyikan semua section
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+
+            // Tampilkan section yang dipilih
+            const target = document.getElementById('section-' + sectionId);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Atur visibilitas tombol kembali ke Menu Utama
+            const btnHome = document.getElementById('btn-home-nav');
+            if (sectionId === 'home') {
+                btnHome.classList.add('hidden');
+            } else {
+                btnHome.classList.remove('hidden');
+            }
+        }
+
+        function toggleGuideModal() {
+            playSFX('click');
+            const guideBox = document.getElementById('guide-box');
+            guideBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            guideBox.classList.add('ring-4', 'ring-pop-pink');
+            setTimeout(() => guideBox.classList.remove('ring-4', 'ring-pop-pink'), 1500);
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+            if (type === 'success') {
+                toastIcon.className = 'fa-solid fa-circle-check text-pop-green text-lg';
+            } else if (type === 'error') {
+                toastIcon.className = 'fa-solid fa-circle-exclamation text-pop-pink text-lg';
+            } else {
+                toastIcon.className = 'fa-solid fa-circle-info text-pop-yellow text-lg';
+            }
+
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 3000);
+        }
+
+        /* =====================================================================
+           3. INTERAKSI PEMANTIK & SUB-TAB MATERI
+           ===================================================================== */
+        function flipCard(cardElement) {
+            playSFX('click');
+            cardElement.classList.toggle('flipped');
+        }
+
+        function switchMateriTab(tabName) {
+            playSFX('click');
+            // Reset semua tombol tab
+            document.querySelectorAll('.materi-tab-btn').forEach(btn => {
+                btn.className = 'materi-tab-btn btn-bouncy px-6 py-3.5 rounded-2xl bg-gray-100 text-gray-600 font-display font-bold text-base sm:text-lg flex items-center gap-2';
+            });
+
+            // Sembunyikan semua konten tab
+            document.querySelectorAll('.materi-tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            // Aktifkan tab terpilih
+            const activeBtn = document.getElementById('tab-btn-' + tabName);
+            const activeContent = document.getElementById('materi-content-' + tabName);
+
+            const colorMap = {
+                'produksi': 'bg-pop-blue text-white shadow-bouncy-primary',
+                'distribusi': 'bg-pop-orange text-white shadow-bouncy',
+                'konsumsi': 'bg-pop-pink text-white shadow-bouncy-danger',
+                'alur': 'bg-pop-green text-pop-dark shadow-bouncy-success'
+            };
+
+            activeBtn.className = `materi-tab-btn btn-bouncy px-6 py-3.5 rounded-2xl font-display font-bold text-base sm:text-lg flex items-center gap-2 ${colorMap[tabName]}`;
+            activeContent.classList.remove('hidden');
+        }
+
+        /* =====================================================================
+           5. GAMES EDUKATIF: SORTING KARTU EKONOMI (DRAG & DROP + TAP FALLBACK)
+           ===================================================================== */
+        const gameCardsData = [
+            // 5 Kartu Produksi
+            { id: 'c1', text: 'Petani menanam padi di sawah', category: 'produksi', icon: '🌾' },
+            { id: 'c2', text: 'Pengrajin membuat kursi kayu', category: 'produksi', icon: '🪑' },
+            { id: 'c3', text: 'Penjahit menjahit kain menjadi seragam', category: 'produksi', icon: '👗' },
+            { id: 'c4', text: 'Nelayan menangkap ikan di laut', category: 'produksi', icon: '🎣' },
+            { id: 'c5', text: 'Koki membuat kue bolu di dapur roti', category: 'produksi', icon: '🧁' },
+
+            // 5 Kartu Distribusi
+            { id: 'c6', text: 'Kurir mengantar paket belanjaan', category: 'distribusi', icon: '🛵' },
+            { id: 'c7', text: 'Pedagang menjual sayur di pasar', category: 'distribusi', icon: '🏪' },
+            { id: 'c8', text: 'Sopir truk mengangkut beras ke kota', category: 'distribusi', icon: '🚚' },
+            { id: 'c9', text: 'Kapal kargo mengirim barang antarpulau', category: 'distribusi', icon: '🚢' },
+            { id: 'c10', text: 'Penjaga toko melayani pembeli di kasir', category: 'distribusi', icon: '🛒' },
+
+            // 5 Kartu Konsumsi
+            { id: 'c11', text: 'Siti memakan roti saat sarapan', category: 'konsumsi', icon: '🥪' },
+            { id: 'c12', text: 'Budi memakai sepatu sekolah baru', category: 'konsumsi', icon: '👟' },
+            { id: 'c13', text: 'Rani meminum segelas jus jeruk segar', category: 'konsumsi', icon: '🧃' },
+            { id: 'c14', text: 'Ayah membaca koran dan buku cerita', category: 'konsumsi', icon: '📖' },
+            { id: 'c15', text: 'Adik mencuci tangan memakai sabun', category: 'konsumsi', icon: '🧼' }
+        ];
+
+        let gameScore = 0;
+        let selectedCardId = null; // Fallback untuk klik/tap pada perangkat mobile
+
+        function initGame() {
+            gameScore = 0;
+            selectedCardId = null;
+            document.getElementById('game-score').textContent = '0';
+            document.getElementById('game-win-banner').classList.add('hidden');
+            document.getElementById('zone-items-produksi').innerHTML = '';
+            document.getElementById('zone-items-distribusi').innerHTML = '';
+            document.getElementById('zone-items-konsumsi').innerHTML = '';
+
+            const pool = document.getElementById('game-cards-pool');
+            pool.innerHTML = '';
+
+            // Acak urutan kartu
+            const shuffled = [...gameCardsData].sort(() => Math.random() - 0.5);
+
+            shuffled.forEach(item => {
+                const card = document.createElement('div');
+                card.id = item.id;
+                card.draggable = true;
+                card.dataset.category = item.category;
+                card.className = 'game-card btn-bouncy bg-white p-3.5 rounded-2xl border-3 border-pop-dark shadow-sm cursor-grab active:cursor-grabbing flex items-center gap-3 font-bold text-sm text-pop-dark select-none';
+                card.innerHTML = `<span class="text-2xl">${item.icon}</span><span>${item.text}</span>`;
+
+                // Drag Events
+                card.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', item.id);
+                    selectedCardId = item.id;
+                });
+
+                // Click/Tap Fallback Event untuk Mobile
+                card.addEventListener('click', () => {
+                    playSFX('click');
+                    document.querySelectorAll('.game-card').forEach(c => c.classList.remove('ring-4', 'ring-pop-pink', 'bg-yellow-50'));
+                    if (selectedCardId === item.id) {
+                        selectedCardId = null;
+                    } else {
+                        selectedCardId = item.id;
+                        card.classList.add('ring-4', 'ring-pop-pink', 'bg-yellow-50');
+                        showToast('Kartu dipilih! Sekarang klik kotak Produksi, Distribusi, atau Konsumsi.', 'info');
+                    }
+                });
+
+                pool.appendChild(card);
+            });
+        }
+
+        function allowDrop(e) {
+            e.preventDefault();
+        }
+
+        function dropCard(e, targetCategory) {
+            e.preventDefault();
+            const cardId = e.dataTransfer.getData('text/plain') || selectedCardId;
+            if (cardId) {
+                validateGameDrop(cardId, targetCategory);
+            }
+        }
+
+        function handleZoneClick(targetCategory) {
+            if (selectedCardId) {
+                validateGameDrop(selectedCardId, targetCategory);
+            }
+        }
+
+        function validateGameDrop(cardId, targetCategory) {
+            const card = document.getElementById(cardId);
+            if (!card) return;
+
+            const correctCategory = card.dataset.category;
+            if (correctCategory === targetCategory) {
+                playSFX('correct');
+                card.draggable = false;
+                card.className = 'bg-white p-2.5 rounded-xl border-2 border-pop-green font-bold text-xs text-pop-dark flex items-center gap-2 shadow-sm';
+                card.innerHTML += ' <i class="fa-solid fa-circle-check text-pop-green ml-auto"></i>';
+                // Hapus event click
+                const clone = card.cloneNode(true);
+                card.parentNode.replaceChild(clone, card);
+
+                document.getElementById('zone-items-' + targetCategory).appendChild(clone);
+                selectedCardId = null;
+                gameScore++;
+                document.getElementById('game-score').textContent = gameScore;
+
+                if (gameScore === gameCardsData.length) {
+                    document.getElementById('game-win-banner').classList.remove('hidden');
+                    confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+                }
+            } else {
+                playSFX('wrong');
+                card.classList.add('animate-bounce', 'border-pop-pink');
+                showToast('Ups! Kurang tepat, coba perhatikan lagi jenis kegiatannya!', 'error');
+                setTimeout(() => card.classList.remove('animate-bounce', 'border-pop-pink'), 600);
+            }
+        }
+
+        /* =====================================================================
+           6. ENGINE KUIS INTERAKTIF (3 LEVEL x 10 SOAL, 4 OPSI KELAS IV)
+           ===================================================================== */
+        const quizDatabase = {
+            mudah: [
+                {
+                    q: "Contoh kegiatan distribusi yang memanfaatkan kemajuan teknologi masa kini adalah...",
+                    options: ["Menanam padi dengan traktor", "Memasak nasi menggunakan penanak listrik", "Belanja kebutuhan melalui aplikasi daring dan diantar kurir", "Menjahit pakaian dengan mesin jahit"],
+                    answer: 2,
+                    explanation: "Layanan belanja daring dan kurir ekspedisi merupakan bentuk modern penyaluran barang (distribusi)."
+                },
+                {
+                    q: "Orang atau pihak yang melakukan kegiatan konsumsi disebut...",
+                    options: ["Produsen", "Distributor", "Konsumen", "Kurir"],
+                    answer: 2,
+                    explanation: "Konsumen adalah orang yang menggunakan atau menghabiskan nilai guna barang dan jasa."
+                },
+                {
+                    q: "Pak Budi bekerja mengantarkan paket pesanan dari toko ke rumah pembeli. Pak Budi berperan sebagai...",
+                    options: ["Produsen", "Distributor", "Konsumen", "Petani"],
+                    answer: 1,
+                    explanation: "Distributor adalah pihak yang menyalurkan atau mengantarkan barang dari produsen ke konsumen."
+                },
+                {
+                    q: "Manakah di bawah ini yang termasuk contoh kegiatan konsumsi?",
+                    options: ["Menjahit baju di pabrik", "Mengangkut sayur dengan truk", "Memakan bekal nasi di sekolah", "Membuat meja dari kayu"],
+                    answer: 2,
+                    explanation: "Memakan bekal nasi menghabiskan nilai guna makanan untuk memenuhi kebutuhan, sehingga termasuk konsumsi."
+                },
+                {
+                    q: "Ibu Rina membuat kue bolu untuk dijual. Dalam kegiatan ekonomi, Ibu Rina adalah seorang...",
+                    options: ["Konsumen", "Produsen", "Distributor", "Pembeli"],
+                    answer: 1,
+                    explanation: "Karena Ibu Rina menghasilkan barang berupa kue bolu, maka ia disebut produsen."
+                },
+                {
+                    q: "Kegiatan menyalurkan barang dari tempat pembuatan ke tempat penjualan disebut...",
+                    options: ["Konsumsi", "Produksi", "Distribusi", "Konstruksi"],
+                    answer: 2,
+                    explanation: "Distribusi bertugas menyalurkan barang agar sampai ke tangan konsumen."
+                },
+                {
+                    q: "Nelayan yang menangkap ikan di laut sedang melakukan kegiatan...",
+                    options: ["Produksi", "Distribusi", "Konsumsi", "Belanja"],
+                    answer: 0,
+                    explanation: "Nelayan menghasilkan bahan pangan berupa ikan dari laut, ini termasuk kegiatan produksi."
+                },
+                {
+                    q: "Saat rambut sudah panjang, Andi pergi ke tukang cukur. Andi sedang memanfaatkan kegiatan ekonomi di bidang...",
+                    options: ["Barang", "Jasa", "Pertanian", "Perikanan"],
+                    answer: 1,
+                    explanation: "Tukang cukur memberikan pelayanan (jasa) potong rambut kepada konsumen."
+                },
+                {
+                    q: "Warung kelontong di dekat rumahmu membantu warga mendapatkan beras dan gula. Warung tersebut berperan dalam kegiatan...",
+                    options: ["Produksi", "Distribusi", "Konsumsi", "Rekreasi"],
+                    answer: 1,
+                    explanation: "Warung dan toko menyalurkan barang kebutuhan sehari-hari kepada warga (distribusi)."
+                },
+                {
+                    q: "Tujuan utama manusia melakukan berbagai kegiatan ekonomi adalah untuk...",
+                    options: ["Membuang-buang uang", "Memenuhi kebutuhan hidup", "Menumpuk barang di gudang", "Membuat kemacetan"],
+                    answer: 1,
+                    explanation: "Semua kegiatan ekonomi dilakukan manusia untuk memenuhi kebutuhan hidupnya sehari-hari."
+                }
+            ],
+            sedang: [
+                {
+                    q: "Pengrajin kayu mengubah balok kayu menjadi lemari yang indah. Kegiatan tersebut termasuk produksi karena...",
+                    options: ["Menyalurkan barang ke toko", "Menambah nilai guna suatu barang", "Menghabiskan bahan baku kayu", "Membeli kayu dari hutan"],
+                    answer: 1,
+                    explanation: "Produksi tidak hanya membuat barang baru, tetapi juga mengubah bentuk barang untuk menambah nilai gunanya."
+                },
+                {
+                    q: "Urutan alur kegiatan ekonomi yang benar dari awal hingga akhir adalah...",
+                    options: ["Konsumsi → Distribusi → Produksi", "Distribusi → Produksi → Konsumsi", "Produksi → Distribusi → Konsumsi", "Produksi → Konsumsi → Distribusi"],
+                    answer: 2,
+                    explanation: "Barang dibuat dulu (Produksi), lalu disalurkan (Distribusi), kemudian dipakai (Konsumsi)."
+                },
+                {
+                    q: "Perhatikan pernyataan berikut: (1) Dokter memeriksa pasien (2) Sopir mengantar beras (3) Petani memanen jagung (4) Siswa menulis di buku. Yang termasuk produksi jasa adalah nomor...",
+                    options: ["(1)", "(2)", "(3)", "(4)"],
+                    answer: 0,
+                    explanation: "Dokter memberikan pelayanan kesehatan (jasa), sedangkan petani memanen barang (jagung)."
+                },
+                {
+                    q: "Apa yang akan terjadi jika kegiatan distribusi terhenti akibat jalan raya rusak parah?",
+                    options: ["Barang di pabrik cepat habis", "Konsumen mudah mendapat barang murah", "Barang menumpuk di produsen dan langka di konsumen", "Produsen tidak perlu bekerja lagi"],
+                    answer: 2,
+                    explanation: "Tanpa distribusi, barang hasil produksi tidak bisa sampai ke konsumen sehingga terjadi kelangkaan."
+                },
+                {
+                    q: "Sebuah pabrik garmen membeli kain dari pabrik tekstil untuk dijahit menjadi kemeja. Saat membeli kain, pabrik garmen berperan sebagai...",
+                    options: ["Distributor", "Konsumen", "Kurir", "Pedagang eceran"],
+                    answer: 1,
+                    explanation: "Saat menggunakan/memakai kain sebagai bahan baku, pabrik garmen melakukan kegiatan konsumsi."
+                },
+                {
+                    q: "Contoh kegiatan distribusi yang menggunakan kemajuan teknologi masa kini adalah...",
+                    options: ["Menanam padi dengan traktor", "Memasak nasi menggunakan penanak listrik", "Belanja kebutuhan melalui aplikasi online dan diantar kurir", "Menjahit pakaian dengan mesin jahit"],
+                    answer: 2,
+                    explanation: "Layanan belanja daring (online) dan kurir ekspedisi adalah bentuk modern penyaluran barang (distribusi)."
+                },
+                {
+                    q: "Buku pelajaran yang kamu gunakan saat ini mengalami proses panjang. Penerbit dan percetakan buku berperan sebagai...",
+                    options: ["Konsumen buku", "Produsen buku", "Distributor tunggal", "Pembaca buku"],
+                    answer: 1,
+                    explanation: "Penerbit dan percetakan menghasilkan produk berupa buku pelajaran, sehingga disebut produsen."
+                },
+                {
+                    q: "Mengapa kita perlu bersikap hemat dan tidak berlebihan saat melakukan kegiatan konsumsi?",
+                    options: ["Agar toko tidak laku", "Agar sumber daya alam tidak cepat habis dan uang bisa ditabung", "Agar produsen berhenti membuat barang", "Agar barang menjadi mahal"],
+                    answer: 1,
+                    explanation: "Konsumsi yang bijak dan hemat menjaga kelestarian alam serta melatih pengelolaan keuangan yang baik."
+                },
+                {
+                    q: "Pedagang grosir membeli barang dalam jumlah besar dari pabrik lalu menjualnya kembali ke warung-warung kecil. Kegiatan ini disebut...",
+                    options: ["Konsumsi massal", "Distribusi tidak langsung", "Produksi bahan mentah", "Konsumsi rumah tangga"],
+                    answer: 1,
+                    explanation: "Penyaluran barang melalui perantara pedagang grosir dan eceran disebut distribusi tidak langsung."
+                },
+                {
+                    q: "Seorang penjahit menerima pesanan seragam sekolah dari orang tua siswa. Orang tua siswa yang memesan seragam bertindak sebagai...",
+                    options: ["Produsen", "Distributor", "Konsumen", "Pemasok kain"],
+                    answer: 2,
+                    explanation: "Orang tua siswa membeli dan memanfaatkan jasa jahit serta baju seragam untuk anaknya (konsumen)."
+                }
+            ],
+            sulit: [
+                {
+                    q: "Ibu Sari memiliki kebun stroberi. Ia mengolah stroberi menjadi selai, mengemasnya dalam toples, lalu menjualnya langsung kepada tetangga. Peran Ibu Sari meliputi kegiatan...",
+                    options: ["Hanya konsumsi saja", "Produksi dan distribusi langsung", "Distribusi dan konsumsi saja", "Hanya distribusi tidak langsung"],
+                    answer: 1,
+                    explanation: "Ibu Sari mengolah stroberi menjadi selai (Produksi) dan menyalurkannya langsung ke pembeli tanpa perantara (Distribusi langsung)."
+                },
+                {
+                    q: "Di daerah pegunungan banyak dihasilkan sayuran segar, sedangkan di daerah pantai banyak dihasilkan ikan laut. Agar masyarakat di kedua daerah dapat menikmati sayur dan ikan, diperlukan kegiatan...",
+                    options: ["Konsumsi berlebihan di daerah masing-masing", "Distribusi antardaerah yang lancar", "Penghentian produksi ikan di pantai", "Penimbunan sayuran di pegunungan"],
+                    answer: 1,
+                    explanation: "Distribusi antarwilayah menghubungkan kelebihan produksi suatu daerah untuk memenuhi kebutuhan daerah lain."
+                },
+                {
+                    q: "Ketika harga bahan bakar minyak (BBM) naik, biaya transportasi truk pengangkut barang ikut meningkat. Dampak yang paling mungkin terjadi pada kegiatan ekonomi adalah...",
+                    options: ["Harga barang di tingkat konsumen ikut naik", "Biaya distribusi menjadi gratis", "Produsen menurunkan jumlah barang secara gratis", "Konsumen tidak lagi membutuhkan makanan"],
+                    answer: 0,
+                    explanation: "Kenaikan ongkos transportasi meningkatkan biaya distribusi, sehingga harga jual barang ke konsumen biasanya ikut naik."
+                },
+                {
+                    q: "Perhatikan rantai ekonomi berikut: Petani kapas → Pabrik benang → Pabrik kain → Penjahit baju → Toko pakaian → Siswa. Siapakah yang menjadi konsumen akhir pada rantai tersebut?",
+                    options: ["Pabrik kain", "Penjahit baju", "Toko pakaian", "Siswa"],
+                    answer: 3,
+                    explanation: "Siswa memakai baju tersebut untuk kebutuhan sehari-hari dan tidak menjualnya kembali, sehingga siswa adalah konsumen akhir."
+                },
+                {
+                    q: "Sebuah restoran membeli beras dari petani, memasaknya menjadi nasi goreng, dan menyajikannya kepada pelanggan. Manakah pernyataan yang PALING TEPAT?",
+                    options: ["Restoran hanya berperan sebagai distributor beras", "Restoran melakukan kegiatan konsumsi bahan baku sekaligus produksi makanan", "Pelanggan restoran adalah produsen nasi goreng", "Petani adalah konsumen akhir nasi goreng"],
+                    answer: 1,
+                    explanation: "Restoran mengonsumsi beras/bumbu sebagai bahan baku dan memproduksi makanan siap saji (nasi goreng)."
+                },
+                {
+                    q: "Jika masyarakat lebih memilih membeli produk buatan pengrajin lokal dibandingkan produk impor luar negeri, manfaat ekonomi yang dirasakan adalah...",
+                    options: ["Produsen lokal semakin berkembang dan lapangan kerja bertambah", "Distributor lokal kehilangan pekerjaan", "Barang lokal menjadi tidak laku", "Kualitas barang lokal menurun drastis"],
+                    answer: 0,
+                    explanation: "Mencintai produk dalam negeri mendukung produsen lokal agar terus berproduksi dan menyejahterakan pekerja lokal."
+                },
+                {
+                    q: "Mengapa buah-buahan segar yang dikirim antarpulau harus menggunakan truk atau kontainer berpendingin?",
+                    options: ["Agar buah cepat matang dan membusuk", "Menjaga kualitas barang selama proses distribusi hingga ke konsumen", "Mengurangi nilai guna buah tersebut", "Mempersulit pekerjaan distributor"],
+                    answer: 1,
+                    explanation: "Dalam kegiatan distribusi, menjaga kondisi dan kualitas barang agar tidak rusak sampai ke konsumen sangatlah penting."
+                },
+                {
+                    q: "Rani memiliki uang saku Rp10.000. Ia lebih memilih membeli buku tulis untuk sekolah daripada membeli mainan yang sudah ia miliki di rumah. Sikap Rani menunjukkan perilaku konsumen yang...",
+                    options: ["Boros dan tergesa-gesa", "Cerdas karena mendahulukan kebutuhan daripada keinginan", "Merugikan produsen mainan", "Tidak menyukai kegiatan ekonomi"],
+                    answer: 1,
+                    explanation: "Konsumen yang bijak selalu memprioritaskan kebutuhan utama (seperti alat sekolah) dibandingkan sekadar keinginan."
+                },
+                {
+                    q: "Apa hubungan timbal balik antara konsumen dan produsen dalam kehidupan sehari-hari?",
+                    options: ["Produsen tidak membutuhkan konsumen", "Konsumen membutuhkan barang dari produsen, dan produsen membutuhkan pendapatan dari konsumen", "Keduanya saling bersaing agar tidak ada yang membeli", "Konsumen bertugas membuat semua barang sendiri"],
+                    answer: 1,
+                    explanation: "Terjadi hubungan saling menguntungkan: kebutuhan konsumen terpenuhi, sementara produsen memperoleh penghasilan untuk terus berproduksi."
+                },
+                {
+                    q: "Dalam kegiatan ekonomi modern, banyak petani menjual hasil panennya melalui koperasi desa sebelum disalurkan ke pasar kota. Peran koperasi desa dalam hal ini adalah...",
+                    options: ["Menghambat hasil panen petani", "Membantu proses distribusi agar harga jual petani lebih adil dan terorganisir", "Menghabiskan seluruh hasil panen tanpa membayar", "Mengubah petani menjadi nelayan"],
+                    answer: 1,
+                    explanation: "Koperasi membantu menyalurkan (distribusi) hasil produksi anggota agar lebih mudah menjangkau pasar."
+                }
+            ]
+        };
+
+        let currentQuizLevel = 'mudah';
+        let currentQuizIndex = 0;
+        let currentQuizScore = 0;
+        let studentName = '';
+        let questionAnswered = false;
+
+        function startQuiz(level) {
+            const nameInput = document.getElementById('student-name-input').value.trim();
+            const errEl = document.getElementById('name-error-msg');
+
+            if (!nameInput) {
+                playSFX('wrong');
+                errEl.classList.remove('hidden');
+                document.getElementById('student-name-input').focus();
+                return;
+            }
+
+            errEl.classList.add('hidden');
+            playSFX('click');
+            studentName = nameInput;
+            currentQuizLevel = level;
+            currentQuizIndex = 0;
+            currentQuizScore = 0;
+
+            document.getElementById('quiz-lobby').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-arena').classList.remove('hidden');
+
+            const badge = document.getElementById('quiz-level-badge');
+            badge.textContent = 'Level ' + level.toUpperCase();
+            if (level === 'mudah') badge.className = 'px-3 py-1 rounded-full bg-pop-green text-pop-dark font-extrabold text-xs uppercase';
+            if (level === 'sedang') badge.className = 'px-3 py-1 rounded-full bg-pop-yellow text-pop-dark font-extrabold text-xs uppercase';
+            if (level === 'sulit') badge.className = 'px-3 py-1 rounded-full bg-pop-pink text-white font-extrabold text-xs uppercase';
+
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            questionAnswered = false;
+            const qList = quizDatabase[currentQuizLevel];
+            const qObj = qList[currentQuizIndex];
+
+            document.getElementById('quiz-q-num').textContent = currentQuizIndex + 1;
+            document.getElementById('quiz-live-score').textContent = currentQuizScore;
+            document.getElementById('quiz-progress-bar').style.width = ((currentQuizIndex + 1) * 10) + '%';
+            document.getElementById('quiz-question-text').textContent = qObj.q;
+
+            // Sembunyikan feedback & tombol next
+            const fbBox = document.getElementById('quiz-feedback-box');
+            fbBox.classList.add('hidden');
+            document.getElementById('btn-quiz-next').classList.add('hidden');
+
+            // Render 4 pilihan jawaban (A, B, C, D)
+            const optsContainer = document.getElementById('quiz-options-container');
+            optsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            qObj.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-opt-btn btn-bouncy w-full text-left p-4 rounded-2xl bg-white hover:bg-blue-50 border-3 border-gray-300 font-bold text-pop-dark flex items-center gap-4 transition-all';
+                btn.innerHTML = `
+                    <span class="w-10 h-10 rounded-xl bg-blue-100 text-pop-blue font-display font-extrabold flex items-center justify-center shrink-0">${letters[idx]}</span>
+                    <span class="text-sm sm:text-base">${optText}</span>
+                `;
+                btn.onclick = () => checkQuizAnswer(idx, btn);
+                optsContainer.appendChild(btn);
+            });
+        }
+
+        function checkQuizAnswer(selectedIndex, btnElement) {
+            if (questionAnswered) return;
+            questionAnswered = true;
+
+            const qObj = quizDatabase[currentQuizLevel][currentQuizIndex];
+            const allBtns = document.querySelectorAll('.quiz-opt-btn');
+            const fbBox = document.getElementById('quiz-feedback-box');
+            const fbIcon = document.getElementById('quiz-feedback-icon');
+            const fbTitle = document.getElementById('quiz-feedback-title');
+            const fbDesc = document.getElementById('quiz-feedback-desc');
+
+            // Nonaktifkan klik ulang
+            allBtns.forEach(b => b.classList.remove('hover:bg-blue-50'));
+
+            if (selectedIndex === qObj.answer) {
+                playSFX('correct');
+                currentQuizScore += 10;
+                document.getElementById('quiz-live-score').textContent = currentQuizScore;
+
+                btnElement.className = 'quiz-opt-btn w-full text-left p-4 rounded-2xl bg-green-100 border-3 border-pop-green font-bold text-pop-dark flex items-center gap-4';
+                btnElement.innerHTML += '<i class="fa-solid fa-circle-check text-pop-green text-2xl ml-auto"></i>';
+
+                fbBox.className = 'rounded-2xl p-5 mb-6 border-3 bg-green-50 border-pop-green text-emerald-900';
+                fbIcon.innerHTML = '<i class="fa-solid fa-face-laugh-beam text-pop-green"></i>';
+                fbTitle.textContent = 'Jawabanmu Benar! (+10 Poin)';
+                fbDesc.textContent = 'Keterangan: ' + qObj.explanation;
+            } else {
+                playSFX('wrong');
+                btnElement.className = 'quiz-opt-btn w-full text-left p-4 rounded-2xl bg-pink-100 border-3 border-pop-pink font-bold text-pop-dark flex items-center gap-4';
+                btnElement.innerHTML += '<i class="fa-solid fa-circle-xmark text-pop-pink text-2xl ml-auto"></i>';
+
+                // Tandai jawaban yang benar
+                const correctBtn = allBtns[qObj.answer];
+                correctBtn.className = 'quiz-opt-btn w-full text-left p-4 rounded-2xl bg-green-100 border-3 border-pop-green font-bold text-pop-dark flex items-center gap-4';
+                correctBtn.innerHTML += '<i class="fa-solid fa-circle-check text-pop-green text-2xl ml-auto"></i>';
+
+                fbBox.className = 'rounded-2xl p-5 mb-6 border-3 bg-pink-50 border-pop-pink text-rose-900';
+                fbIcon.innerHTML = '<i class="fa-solid fa-lightbulb text-pop-pink"></i>';
+                fbTitle.textContent = 'Kurang Tepat, Tetap Semangat!';
+                fbDesc.textContent = 'Penjelasan: ' + qObj.explanation;
+            }
+
+            fbBox.classList.remove('hidden');
+            const nextBtn = document.getElementById('btn-quiz-next');
+            nextBtn.classList.remove('hidden');
+            nextBtn.querySelector('span').textContent = (currentQuizIndex === 9) ? 'Lihat Sertifikat Hasil' : 'Soal Selanjutnya';
+        }
+
+        function nextQuizQuestion() {
+            playSFX('click');
+            if (currentQuizIndex < 9) {
+                currentQuizIndex++;
+                renderQuizQuestion();
+            } else {
+                showQuizCertificate();
+            }
+        }
+
+        function exitQuizToLobby() {
+            playSFX('click');
+            document.getElementById('quiz-arena').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-lobby').classList.remove('hidden');
+        }
+
+        function showQuizCertificate() {
+            playSFX('correct');
+            document.getElementById('quiz-arena').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+
+            document.getElementById('cert-student-name').textContent = studentName;
+            document.getElementById('cert-level').textContent = currentQuizLevel.toUpperCase();
+            document.getElementById('cert-score').textContent = currentQuizScore;
+
+            const today = new Date();
+            document.getElementById('cert-date').textContent = today.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+            let predicate = '';
+            let motivation = '';
+            if (currentQuizScore >= 80) {
+                predicate = 'Sangat Memuaskan (A)';
+                motivation = `"Luar biasa, ${studentName}! Kamu sudah sangat mahir memahami konsep produksi, distribusi, dan konsumsi. Teruslah menjadi anak hebat yang gemar belajar!"`;
+            } else if (currentQuizScore >= 60) {
+                predicate = 'Baik dan Hebat (B)';
+                motivation = `"Bagus sekali, ${studentName}! Pemahamanmu sudah baik. Kamu dapat membaca kembali bagian materi untuk meraih nilai 100 pada kesempatan berikutnya!"`;
+            } else {
+                predicate = 'Terus Berlatih (C)';
+                motivation = `"Terima kasih sudah berusaha, ${studentName}! Jangan menyerah, ayo coba mainkan simulasi dan permainan lagi, lalu ulangi kuisnya!"`;
+            }
+
+            document.getElementById('cert-predicate').textContent = predicate;
+            document.getElementById('cert-motivation').textContent = motivation;
+
+            // Selebrasi Confetti
+            confetti({
+                particleCount: 140,
+                spread: 80,
+                origin: { y: 0.6 }
+            });
+        }
+
+        /* =====================================================================
+           7. PAPAN REFLEKSI KOLABORATIF (BACKEND GOOGLE APPS SCRIPT / SPREADSHEET)
+           ===================================================================== */
+        // Contoh awal sticky notes siswa (Shaka & Haflasea)
+        let localReflections = [
+            {
+                nama: "Shaka",
+                perasaan: "😄 Sangat Senang",
+                pesan: "Belajar lewat simulasi pabrik jus jeruk seru sekali! Sekarang aku tahu perjalanan barang dari pabrik sampai ke rumah.",
+                color: "bg-yellow-100 border-yellow-400 -rotate-1"
+            },
+            {
+                nama: "Haflasea",
+                perasaan: "🤩 Seru Banget",
+                pesan: "Aku suka permainan sortir kartu dan kuisnya! Aku jadi lebih menghargai pekerjaan petani, kurir, dan pedagang.",
+                color: "bg-pink-100 border-pink-400 rotate-1"
+            }
+        ];
+
+        const stickyColors = [
+            "bg-yellow-100 border-yellow-400 -rotate-1",
+            "bg-blue-100 border-blue-400 rotate-1",
+            "bg-green-100 border-green-400 -rotate-1",
+            "bg-pink-100 border-pink-400 rotate-1",
+            "bg-purple-100 border-purple-400 -rotate-1"
+        ];
+
+        // URL GAS dapat diisi oleh guru melalui Modal Koneksi Spreadsheet
+        let GAS_WEBAPP_URL = "";
+
+        function toggleGasModal() {
+            playSFX('click');
+            const modal = document.getElementById('gas-modal');
+            modal.classList.toggle('hidden');
+            document.getElementById('gas-url-input').value = GAS_WEBAPP_URL;
+        }
+
+        function saveGasUrl() {
+            const url = document.getElementById('gas-url-input').value.trim();
+            if (url && url.startsWith('https://script.google.com/')) {
+                GAS_WEBAPP_URL = url;
+                document.getElementById('gas-status-label').textContent = 'Terhubung ke Spreadsheet ✓';
+                toggleGasModal();
+                showToast('Berhasil terhubung ke Google Spreadsheet!', 'success');
+                loadReflectionsFromSheet();
+            } else {
+                showToast('Masukkan URL Web App Google Apps Script yang valid!', 'error');
+            }
+        }
+
+        function resetGasUrl() {
+            GAS_WEBAPP_URL = "";
+            document.getElementById('gas-url-input').value = "";
+            document.getElementById('gas-status-label').textContent = 'Koneksi Spreadsheet';
+            toggleGasModal();
+            renderStickyNotes(localReflections);
+            showToast('Menggunakan mode papan interaktif langsung.', 'info');
+        }
+
+        function copyGasCode() {
+            const codeText = document.getElementById('gas-code-snippet').innerText;
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = codeText;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+            showToast('Kode Google Apps Script berhasil disalin!', 'success');
+        }
+
+        function renderStickyNotes(notesArray) {
+            const board = document.getElementById('sticky-notes-board');
+            board.innerHTML = '';
+
+            notesArray.forEach((note, index) => {
+                const styleClass = note.color || stickyColors[index % stickyColors.length];
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl border-3 shadow-md transition-transform hover:scale-105 ${styleClass}`;
+                card.innerHTML = `
+                    <div class="flex items-center justify-between border-b border-black/10 pb-2 mb-2">
+                        <span class="font-display font-bold text-pop-dark text-base flex items-center gap-1.5">
+                            <i class="fa-solid fa-user-circle text-indigo-600"></i> ${escapeHTML(note.nama)}
+                        </span>
+                        <span class="text-xs font-extrabold bg-white/80 px-2.5 py-0.5 rounded-full text-pop-dark">
+                            ${escapeHTML(note.perasaan)}
+                        </span>
+                    </div>
+                    <p class="text-sm font-semibold text-gray-800 leading-relaxed">
+                        "${escapeHTML(note.pesan)}"
+                    </p>
+                `;
+                board.appendChild(card);
+            });
+        }
+
+        async function submitReflection(e) {
+            e.preventDefault();
+            playSFX('correct');
+
+            const nama = document.getElementById('ref-name').value.trim();
+            const perasaan = document.querySelector('input[name="ref-mood"]:checked').value;
+            const pesan = document.getElementById('ref-message').value.trim();
+
+            if (!nama || !pesan) return;
+
+            const newNote = {
+                nama: nama,
+                perasaan: perasaan,
+                pesan: pesan,
+                color: stickyColors[localReflections.length % stickyColors.length]
+            };
+
+            // Tambahkan langsung ke tampilan papan (Optimistic UI)
+            localReflections.unshift(newNote);
+            renderStickyNotes(localReflections);
+
+            // Reset Form
+            document.getElementById('reflection-form').reset();
+
+            // Jika terhubung ke Google Apps Script Spreadsheet, kirim data via fetch POST
+            if (GAS_WEBAPP_URL) {
+                const btn = document.getElementById('btn-submit-ref');
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan ke Spreadsheet...';
+                try {
+                    await fetch(GAS_WEBAPP_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ nama, perasaan, pesan })
+                    });
+                    showToast('Refleksimu berhasil ditempel dan disimpan ke Spreadsheet!', 'success');
+                } catch (err) {
+                    console.error(err);
+                    showToast('Tersimpan di papan layar (periksa koneksi Spreadsheet).', 'info');
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Tempel ke Papan!';
+                }
+            } else {
+                showToast('Hore! Catatan tempel refleksimu berhasil dipasang ke papan!', 'success');
+            }
+        }
+
+        async function loadReflectionsFromSheet() {
+            playSFX('click');
+            if (!GAS_WEBAPP_URL) {
+                renderStickyNotes(localReflections);
+                showToast('Papan refleksi disegarkan!', 'info');
+                return;
+            }
+
+            try {
+                const res = await fetch(GAS_WEBAPP_URL);
+                const data = await res.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    const formatted = data.reverse().map((row, idx) => ({
+                        nama: row.nama || 'Siswa',
+                        perasaan: row.perasaan || '😄 Senang',
+                        pesan: row.pesan || '',
+                        color: stickyColors[idx % stickyColors.length]
+                    }));
+                    renderStickyNotes(formatted);
+                    showToast('Data terbaru dari Google Spreadsheet dimuat!', 'success');
+                }
+            } catch (err) {
+                console.error(err);
+                renderStickyNotes(localReflections);
+                showToast('Gagal mengambil data Spreadsheet, menampilkan data lokal.', 'error');
+            }
+        }
+
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        /* =====================================================================
+           8. INISIALISASI SAAT HALAMAN DIMUAT
+           ===================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            initGame();
+            renderStickyNotes(localReflections);
+            requestAnimationFrame(runSimulationVideoLoop);
+        });
+    </script>
+</body>
+</html>
